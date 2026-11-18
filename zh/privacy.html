@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · Barko</title>
+<meta name="description" content="Barko 不收集任何个人数据。进度保存在你的 iPhone 上；打开 iCloud 同步时，也保存在你自己的 iCloud 账户里。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://wangfan1998-github.github.io/barko-site/privacy.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://wangfan1998-github.github.io/barko-site/zh/privacy.html">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="index.html">Barko</a>
+  <nav class="site" aria-label="网站导航">
+    <ul>
+      <li><a href="privacy.html" aria-current="page">隐私</a></li>
+      <li><a href="terms.html">条款</a></li>
+      <li><a href="support.html">帮助</a></li>
+      <li class="lang"><a href="../privacy.html" hreflang="en" lang="en">English</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="eyebrow">隐私政策</p>
+  <h1>狗狗的进度，留在你自己手里。</h1>
+  <p class="lede">Barko 不收集、不出售、不分享任何个人数据。没有 Barko 账号，没有数据分析，没有广告，也不做追踪。</p>
+  <p class="meta">生效日期：2026 年 11 月 18 日 · 适用于 Barko iOS 应用及其小组件和实时活动</p>
+
+  <div class="card">
+    <h2>简单说</h2>
+    <ul class="plain">
+      <li>我们什么都不收集。Barko 没有自己的服务器，应用里也没有任何数据分析、崩溃上报、广告或追踪代码。</li>
+      <li>你填写的内容（狗狗的名字、进度和练习备注、口令和家人称呼）保存在你的 iPhone 上。</li>
+      <li>iCloud 同步默认打开，可以随时关闭。它会在你自己的 iCloud 账户里存一份进度，方便你的其他设备接着用。这份数据由 Apple 保存，你不需要在我们这里注册，我们也读不到。</li>
+      <li>题目、视频和声音都内置在应用里，在你的设备上播放，不在线加载。</li>
+      <li>你用“我有异议”标记的题目只保存在你的 iPhone 上，不会发给我们。</li>
+      <li>购买由 Apple 处理；提醒是在 iPhone 本机安排的本地通知。</li>
+    </ul>
+  </div>
+
+  <h2>设备上保存了什么</h2>
+  <p>为了正常使用，Barko 会在你的 iPhone 上保存：</p>
+  <ul class="plain">
+    <li>狗狗：名字，以及你最先想解决的问题。</li>
+    <li>进度：做完的课、你的答题情况（用来安排复习）、连胜天数、休息日，以及每次练习的记录和你写的备注。</li>
+    <li>口令卡：全家用的口令和手势、你自己加的口令，以及你添加的家人称呼。</li>
+    <li>设置：语言、声音、iCloud 同步开关、每日提醒开关和时间。</li>
+    <li>题目反馈（如果你提交过，见下文）。</li>
+  </ul>
+  <p>这些数据保存在应用的私有存储中，以及一个只有 Barko 和它自己的小组件、实时活动能读取的 App Group 容器（<code>group.com.barko.app</code>）里，用来在应用内、主屏幕和锁屏小组件、练习实时活动中显示你的进度。除了下面说的 iCloud 副本，Barko 不会把它们发到任何地方。</p>
+  <p>如果你开启了 iCloud 云备份或加密的电脑备份，iOS 可能会把这些数据一并备份。备份由 Apple 按其隐私政策处理，我们无法访问。</p>
+
+  <h2>iCloud 同步</h2>
+  <p>Barko 可以通过 iCloud 键值存储（<code>NSUbiquitousKeyValueStore</code>），在你设备上登录的 iCloud 账户里同步进度，让你的几台 iPhone 保持一致。</p>
+  <ul class="plain">
+    <li><strong>同步什么。</strong>狗狗的名字和想解决的问题、进度、练习记录和备注、口令卡和家人称呼，以及应用为每台设备随机生成的一个标识，用来区分各台设备写入的副本。设置（语言、声音、提醒）和题目反馈不会同步。极少数情况下，为了不超过 Apple 的容量上限，最早的几次练习记录不会放进 iCloud 副本，但仍保留在记录它们的那台设备上。</li>
+    <li><strong>谁能看到。</strong>这份副本由 Apple 保存在你的 iCloud 账户里，按 <a href="https://www.apple.com/cn/legal/privacy/">Apple 隐私政策</a>处理。你不需要在我们这里注册账号，我们没有服务器，也没有办法读取它。</li>
+    <li><strong>默认打开，随时可关。</strong>在“今天”页点右上角的头像打开“我”，进入“设置 › iCloud 同步”。关闭后，这台设备不再读写 iCloud，但不会删除 iCloud 里已有的副本。如果没有登录 iCloud，进度只保存在这台设备上。</li>
+    <li><strong>重置。</strong>“我 › 关于、重置与版本 › 全部重置”。iCloud 同步打开时，iCloud 里的副本也会一起清除，其他同步中的设备也会重新开始。iCloud 同步关闭时，只清除这台设备；iCloud 副本仍在，重新打开同步后会回来。</li>
+  </ul>
+
+  <h2>题目反馈</h2>
+  <p>在一道题的解释下面，你可以点“我有异议”，选一个原因并写一句备注（最多 200 字）。Barko 会把它连同这道题、你的答案、应用版本和应用语言，保存在这台 iPhone 上应用自己的存储里。它不会发给我们，不会同步到 iCloud，“全部重置”也不会清除它。你可以在“我 › 题目反馈”里查看和删除（左滑卡片即可删除）；删除应用也会一并删除。如果希望我们看看某道题，请给我们发邮件。</p>
+  <p>Barko 的测试版（TestFlight）另有“导出全部反馈”，会把一个文件交给 iOS 分享面板，发不发、发到哪里由你决定。App Store 正式版没有这个按钮。</p>
+
+  <h2>视频、声音与链接</h2>
+  <p>题目里的视频、图片和声音都随应用一起安装，在你的 iPhone 上播放；视频不带声音。Barko 不会在线加载这些内容。少数声音片段是他人的录音，在“我 › 关于、重置与版本”中署名致谢。</p>
+  <p>部分答案会链接到资料来源（例如兽医或动物福利机构）。点击后会在 Safari 中打开，适用该网站自己的隐私政策。分享口令卡时，由 iOS 弹出分享面板，图片和文字发到哪里由你决定，Barko 不知道去向。</p>
+
+  <h2>购买（Barko Plus）</h2>
+  <p>Barko Plus（一次性购买或按月订阅）通过 App Store 的 StoreKit 出售。Apple 负责扣款，并在你的设备上告诉应用你是否拥有 Barko Plus。我们收不到你的姓名、邮箱、Apple 账户或支付信息。Apple 如何处理购买数据，见 <a href="https://www.apple.com/cn/legal/privacy/">Apple 隐私政策</a>。</p>
+
+  <h2>通知</h2>
+  <p>只有在你打开每日提醒时（在“我 › 设置”里，或做完第一课后应用询问时），Barko 才会申请通知权限。提醒在 iPhone 本机安排：每天一次，时间由你定；另外，在连胜当晚就要中断的那天，最多再有一条晚间提醒。通知内容和设备标识都不会发送到任何地方。你可以在“我 › 设置”或 iOS 设置中关闭提醒。</p>
+
+  <h2>权限</h2>
+  <p>Barko 不使用、也不会申请相机、麦克风、照片、位置、通讯录或健康数据权限；不使用广告标识符，也不会在其他应用或网站间追踪你。响片功能只播放声音。</p>
+
+  <h2>儿童</h2>
+  <p>Barko 面向成年养狗人，不以儿童为对象。我们不收集任何个人数据，因此也不会在知情的情况下收集任何年龄儿童的数据。</p>
+
+  <h2>删除数据</h2>
+  <ul class="plain">
+    <li>进度、连胜、练习记录和狗狗资料：“我 › 关于、重置与版本 › 全部重置”。如果也想清除 iCloud 副本，重置时请保持 iCloud 同步打开。</li>
+    <li>题目反馈：“我 › 题目反馈”，左滑删除。</li>
+    <li>删除应用会移除 Barko 在 iPhone 上保存的全部数据，包括小组件数据，但不会删除 iCloud 副本；要清除它，请先在 iCloud 同步打开时全部重置（或者重新安装、保持同步打开，再全部重置）。</li>
+  </ul>
+  <p>取消订阅的方法见<a href="support.html#cancel">帮助</a>。</p>
+
+  <h2>你的权利</h2>
+  <p>我们这边没有保存任何关于你的个人数据，所以没有可供查询、更正、导出或删除的内容。iCloud 副本在你自己的 Apple 账户里，可以按上面的方法清除。GDPR、英国 GDPR、CCPA 等法律赋予你的权利依然有效；如有疑问，欢迎来信。</p>
+
+  <h2>政策变更</h2>
+  <p>如果将来某个版本会把数据发给我们或任何第三方，我们会在该版本上线前先更新本政策和 App Store 隐私标签。最新版本以上方生效日期为准。</p>
+
+  <h2>联系我们</h2>
+  <p>隐私相关问题：<a href="mailto:barko.app@email.fan-super-relay.com">barko.app@email.fan-super-relay.com</a></p>
+  <p class="meta">本政策以中英文提供；如两者不一致，以英文版为准。</p>
+</main>
+
+<footer class="site">
+  <span>© 2026 Barko</span>
+  <span><a href="privacy.html">隐私</a> · <a href="terms.html">条款</a> · <a href="support.html">帮助</a></span>
+</footer>
+</div>
+</body>
+</html>
