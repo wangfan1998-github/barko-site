@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6832411964">
 <title>Privacy Policy · Barko</title>
-<meta name="description" content="Barko collects no personal data. Your progress stays on your iPhone and, if iCloud sync is on, in your own iCloud account.">
+<meta name="description" content="Your training progress stays on your iPhone and in your own iCloud. If you choose to post in Pack, only what you share there is stored on our server. No ads, no tracking, no analytics.">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" hreflang="en" href="https://wangfan1998-github.github.io/barko-site/privacy.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://wangfan1998-github.github.io/barko-site/zh/privacy.html">
@@ -28,15 +28,16 @@
 <main id="main">
   <p class="eyebrow">Privacy Policy</p>
   <h1>Your dog's progress stays with you.</h1>
-  <p class="lede">Barko does not collect, sell or share any personal data. There is no Barko account, no analytics, no advertising and no tracking.</p>
-  <p class="meta">Effective 18 November 2026 · applies to the Barko iOS app, its widgets and its Live Activity</p>
+  <p class="lede">Your training progress stays on your iPhone and in your own iCloud. If you choose to post, comment or like in Pack (the in-app community), only what you share there is stored on our server. No advertising, no data sales, no analytics and no tracking.</p>
+  <p class="meta">Effective EFFECTIVE_DATE_TBD · applies to the Barko iOS app, its widgets, its Live Activity and Pack (the in-app community)</p>
 
   <div class="card">
     <h2>The short version</h2>
     <ul class="plain">
-      <li>We collect nothing. Barko has no servers of its own, and the app contains no analytics, crash-reporting, advertising or tracking code.</li>
-      <li>What you enter (your dog's name, your progress and practice notes, your cue words and family names) is stored on your iPhone.</li>
-      <li>iCloud sync is on unless you turn it off. It keeps a copy of your progress in your own iCloud account so your other devices can pick it up. Apple stores it; there is no account with us, and we cannot read it.</li>
+      <li>Your training data (your dog's name, progress, practice notes, cue words and family names) stays on your iPhone and, if iCloud sync is on, in your own iCloud account. Only what you choose to post in Pack — including a progress card if you attach one — leaves your phone.</li>
+      <li>Anyone can browse Pack without an account. To post, comment or like, Barko creates an anonymous community account (a random user ID and a secret token kept in your iPhone's Keychain — no email, phone number, Apple Account or real name) and stores what you post on our server at Alibaba Cloud in Shanghai, mainland China.</li>
+      <li>Photos you post in Pack are re-encoded on your iPhone before upload and again on our server, stripping GPS location and other EXIF metadata (max 1600 px).</li>
+      <li>No analytics, crash-reporting, advertising or tracking code. Nothing you post is used for ads or sold.</li>
       <li>The lessons, videos and sounds are built into the app and play on your device. Nothing is streamed.</li>
       <li>Questions you flag with "I disagree" are saved on your iPhone only. They are not sent to us.</li>
       <li>Purchases are handled by Apple. Reminders are local notifications scheduled on your iPhone.</li>
@@ -51,17 +52,30 @@
     <li>The cue card: the words and hand signals your household uses, cues you add yourself, and the first names of family members you add.</li>
     <li>Settings: language, sounds, iCloud sync on or off, and the daily reminder and its time.</li>
     <li>Question feedback, if you give any (see below).</li>
+    <li>Pack credentials, if you join Pack: your random user ID and a secret token kept in your iPhone's Keychain.</li>
   </ul>
-  <p>This data lives in the app's private storage and in an App Group container (<code>group.com.barko.app</code>) that only Barko, its widgets and its Live Activity can read. It is used to show your progress in the app, on Home Screen and Lock Screen widgets, and in the practice Live Activity. Apart from the iCloud copy described next, Barko does not send it anywhere.</p>
+  <p>Your training data lives in the app's private storage and in an App Group container (<code>group.com.barko.app</code>) that only Barko, its widgets and its Live Activity can read. It is used to show your progress in the app, on Home Screen and Lock Screen widgets, and in the practice Live Activity. Apart from the iCloud copy described next, and any progress card you choose to attach to a Pack post, Barko does not send your training data anywhere.</p>
   <p>If you use iCloud Backup or encrypted computer backups, iOS may include this data in your backup. That is handled by Apple under Apple's privacy policy; we cannot access it.</p>
 
   <h2>iCloud sync</h2>
   <p>Barko can keep your progress in step across your iPhones through iCloud key-value storage (<code>NSUbiquitousKeyValueStore</code>), in the iCloud account you are signed in to on the device.</p>
   <ul class="plain">
-    <li><strong>What is synced.</strong> Your dog's name and focus, your progress, practice sessions and notes, and the cue card with family names, plus a random identifier the app makes up for each device so your devices can tell their copies apart. Settings (language, sounds, reminders) and question feedback are not synced. In rare cases the oldest practice sessions are left out of the iCloud copy to stay within Apple's size limit; they remain on the device that recorded them.</li>
-    <li><strong>Who can read it.</strong> The copy is stored by Apple in your iCloud account and handled under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. You don't create an account with us, we have no server, and we have no way to read it.</li>
+    <li><strong>What is synced.</strong> Your dog's name and focus, your progress, practice sessions and notes, and the cue card with family names, plus a random identifier the app makes up for each device so your devices can tell their copies apart. Settings (language, sounds, reminders) and question feedback are not synced. Pack accounts and posts are not synced through iCloud either. In rare cases the oldest practice sessions are left out of the iCloud copy to stay within Apple's size limit; they remain on the device that recorded them.</li>
+    <li><strong>Who can read it.</strong> The copy is stored by Apple in your iCloud account and handled under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. It does not pass through our Pack server, and we have no way to read it.</li>
     <li><strong>On by default, easy to turn off.</strong> Tap the avatar at the top right of Today to open Me, then Settings › iCloud sync. Turning it off stops Barko reading and writing iCloud on that device; it does not delete the copy already in iCloud. If you are not signed in to iCloud, your progress stays on the device.</li>
     <li><strong>Resetting.</strong> Me › About, reset &amp; version › Reset everything. With iCloud sync on, this also erases the copy in iCloud, and your other devices that sync start over too. With iCloud sync off, it erases this device only; the iCloud copy stays and comes back if you turn sync on again.</li>
+  </ul>
+
+  <h2>Pack (community)</h2>
+  <p>Pack is Barko's optional in-app community. Anyone can browse Pack without creating an account. If you choose to post, comment or like, Barko creates an anonymous community account and sends only what you choose to share to our server.</p>
+  <ul class="plain">
+    <li><strong>Anonymous account.</strong> When you join, the app generates a random user ID and a secret token stored in your iPhone's Keychain. We do not ask for or collect an email address, phone number, Apple Account or real name. You choose a nickname, a dog name and optionally a photo of your dog as an avatar, and accept the <a href="community.html">Community Rules</a>.</li>
+    <li><strong>What you can post.</strong> Posts with text (up to 500 characters), up to 4 photos you choose, an optional progress card (lessons done, skill level, streak) and an optional body-language signal tag, across three topics (Training wins, Everyday, Read my dog); as well as likes and comments (up to 300 characters).</li>
+    <li><strong>Photos and metadata.</strong> Photos are re-encoded on your iPhone before upload and re-encoded again on our server. Location (GPS) and other EXIF metadata are removed, and images are sized to at most 1600 px on the longest side.</li>
+    <li><strong>Where it lives and what is stored.</strong> Pack runs on the developer's own server at Alibaba Cloud in Shanghai, mainland China. The server stores your account ID, a hashed copy of your token, nickname, dog name, avatar, posts, photos, comments, likes, reports, blocks, timestamps, and the IP address used for rate limiting and abuse prevention (IP addresses are kept in server logs for up to 30 days). Your app's training progress still stays on your device and in your own iCloud; only what you choose to post — including a progress card if you attach one — leaves your phone.</li>
+    <li><strong>Public visibility and use.</strong> Everything you post or comment in Pack is public to all Barko users worldwide. We use this data only to operate Pack and keep it safe (word filtering on text, handling reports and blocks, removing objectionable content and banning accounts that break the rules). It is not used for ads, not sold, and not used for tracking or analytics.</li>
+    <li><strong>Safety, reports and blocks.</strong> Text runs through a word filter. Users can report posts, comments or accounts (for spam, inappropriate content, harassment or other); anything reported by 3 different people is hidden automatically until reviewed, and reports are reviewed within 24 hours. Blocking a user hides both accounts from each other both ways.</li>
+    <li><strong>Deleting Pack content and your account.</strong> You can delete your own posts and comments at any time. Going to <strong>Me › Pack › Delete Pack account</strong> deletes your account and everything it posted — including photos — from our server immediately; server backups roll off within 30 days.</li>
   </ul>
 
   <h2>Question feedback</h2>
@@ -79,24 +93,28 @@
   <p>Barko only asks to send notifications when you turn on the daily reminder (in Me › Settings, or when the app offers it after your first lesson). Reminders are scheduled locally on your iPhone: one a day at the time you choose and, at most, one evening note on a day your streak would otherwise end. No notification content or device token is sent anywhere. You can turn reminders off in Me › Settings or in iOS Settings.</p>
 
   <h2>Permissions</h2>
-  <p>Barko does not use your camera, microphone, photos, location, contacts or health data, and does not ask for them. It does not use the advertising identifier and does not track you across apps or websites. The clicker only plays a sound.</p>
+  <p>Barko does not use your camera, microphone, location, contacts or health data, and does not ask for them. It does not use the advertising identifier and does not track you across apps or websites. Only when you choose photos to attach to a Pack post or set as your dog's avatar does Barko access the photos you pick, and it strips GPS location and other EXIF metadata before upload. The clicker only plays a sound.</p>
 
   <h2>Children</h2>
-  <p>Barko is made for adult dog owners and is not directed to children. Because we collect no personal data, we do not knowingly collect data from children of any age.</p>
+  <p>Barko is made for adult dog owners and is not directed to children. We do not knowingly collect personal data from children of any age. If you believe a child has posted in Pack, write to us and we will remove the account and its content.</p>
 
   <h2>Deleting your data</h2>
   <ul class="plain">
     <li>Progress, streak, practice sessions and your dog's profile: Me › About, reset &amp; version › Reset everything. Keep iCloud sync on if you also want the iCloud copy erased.</li>
     <li>Question feedback: Me › Question feedback, swipe to delete.</li>
-    <li>Deleting the app removes everything Barko stored on your iPhone, including the widget data. It does not remove the iCloud copy; to erase that, reset everything with iCloud sync on first (or reinstall, keep sync on and reset).</li>
+    <li>Individual Pack posts and comments: delete them directly in Pack at any time.</li>
+    <li>Your Pack account and everything you posted: Me › Pack › Delete Pack account. Your account, posts, comments, likes and photos are deleted from our server immediately (backups roll off within 30 days).</li>
+    <li>Deleting the app removes everything Barko stored on your iPhone, including widget data and your local Pack credentials. It does not remove the iCloud copy or posts already on the Pack server; to erase those, reset everything with iCloud sync on and delete your Pack account before uninstalling.</li>
   </ul>
   <p>To cancel a subscription, see <a href="support.html#cancel">Support</a>.</p>
 
   <h2>Your rights</h2>
-  <p>Because we hold no personal data about you, there is nothing for us to access, correct, export or delete on our side. The iCloud copy sits in your own account with Apple, and you can erase it as described above. Laws such as the GDPR, UK GDPR and CCPA still give you rights; if you have a question about them, write to us and we will answer.</p>
+  <p>Your training progress sits on your iPhone and in your own iCloud account, where you control it directly and we cannot read it.</p>
+  <p>For Pack, because accounts are anonymous (with no email, phone number or real name attached), you can update your nickname, dog name and avatar, delete your own posts and comments, or delete your Pack account and everything it posted straight from the app (Me › Pack › Delete Pack account).</p>
+  <p>Laws such as the GDPR, UK GDPR and CCPA give you rights to access, correct, export or delete personal data and to ask how it is handled. If you have a question or request — for example, if you lost access to your device and want Pack content removed — write to us and we will help. Because Pack accounts hold no contact details, we may ask for information that confirms the account or posts are yours. Pack data is stored on our server in Shanghai, mainland China, and posts you publish are visible to Barko users worldwide.</p>
 
   <h2>Changes</h2>
-  <p>If a future version of Barko ever sends data to us or to anyone else, we will update this policy and the App Store privacy label before that version ships. The effective date above shows the latest version.</p>
+  <p>If a future version of Barko changes what data is collected or how it is handled, we will update this policy and the App Store privacy label before that version ships. The effective date above shows the latest version.</p>
 
   <h2>Contact</h2>
   <p>Questions about privacy: <a href="mailto:barko.app@email.fan-super-relay.com">barko.app@email.fan-super-relay.com</a></p>
@@ -104,7 +122,7 @@
 
 <footer class="site">
   <span>© 2026 Barko</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="community.html">Community</a> · <a href="support.html">Support</a></span>
 </footer>
 </div>
 </body>
