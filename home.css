@@ -1,13 +1,13 @@
 :root {
   --page: #FAFAF9;
   --panel: #FFFFFF;
-  --inner: #F5F5F4;
+  --inner: #F4F2EF;
   --line: #E7E5E4;
   --line-2: #D6D3D1;
   --grid: #F1EFEC;
-  --ink: #0C0A09;
-  --text-2: #57534E;
-  --text-3: #78716C;
+  --ink: #0A0A0A;
+  --text-2: #5B5B60;
+  --text-3: #6E6E73;
   --clay: #BB5A38;
   --clay-wash: #F8E9E2;
 
@@ -237,6 +237,14 @@ h2 {
   align-items: center;
 }
 
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-dot {
+  color: var(--clay);
+}
+
 .hero-sub {
   margin-top: 20px;
   max-width: 480px;
@@ -261,8 +269,337 @@ h2 {
 
 .hero-visual {
   width: 100%;
+  min-width: 0;
+}
+
+/* 手机设计图面板 */
+.phone-panel {
+  width: 100%;
+  background-color: var(--panel);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -1px -1px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 40px 0 28px;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: center;
+}
+
+.phone-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-frame {
+  position: relative;
+  z-index: 1;
+  width: 260px;
+  aspect-ratio: 320 / 694;
+  background: var(--ink);
+  padding: 8px;
+  border-radius: 44px;
+  box-shadow: 0 24px 48px -16px rgba(12, 10, 9, 0.25);
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.screen-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.screen-img.is-active {
+  opacity: 1;
+}
+
+.phone-leaders {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+  overflow: visible;
+}
+
+.phone-leader-group {
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.phone-leader-group.is-active {
+  opacity: 1;
+}
+
+.phone-leader-path {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.phone-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.phone-dot-group {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.phone-dot-group.is-active {
+  opacity: 1;
+}
+
+/* 通用编号点（S1 手机屏幕上、S1/S1.5 手机列表复用） */
+.num-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 2px #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.phone-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+/* 桌面侧边标注（仅 ≥1024px 显示） */
+.phone-callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: none;
+}
+
+.phone-callout-group {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.phone-callout-group.is-active {
+  opacity: 1;
+}
+
+.phone-callout {
+  position: absolute;
+  transform: translateY(-50%);
+  max-width: min(128px, calc(50% - 146px));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-2);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.phone-callout--L {
+  text-align: right;
+}
+
+.phone-callout--R {
+  text-align: left;
+}
+
+.phone-callout-num {
+  color: var(--clay);
+}
+
+/* 标签栏 */
+.phone-tabs-wrap {
+  margin-top: 24px;
+  width: 100%;
+  padding: 0 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--inner);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.phone-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.phone-tab:hover:not([aria-selected="true"]) {
+  color: var(--ink);
+}
+
+.phone-tab[aria-selected="true"] {
+  background: #FFFFFF;
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+
+/* 标签说明 */
+.crossfade-stack {
+  display: grid;
+}
+
+.crossfade-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.crossfade-item.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.phone-caption {
+  margin-top: 12px;
+  padding: 0 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* 手机/窄屏编号列表（S1 <1024px 与 S1.5 ≤640px 共用列表样式） */
+.num-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.num-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.num-list-item .num-dot {
+  margin-top: 2px;
+}
+
+.num-list-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.phone-mobile-lists {
+  margin-top: 16px;
+  width: 100%;
+  max-width: 340px;
+  padding: 0 20px;
+}
+
+.phone-mobile-list.is-entering {
+  animation: fadeIn240 240ms ease forwards;
+}
+
+@keyframes fadeIn240 {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.phone-panel.no-transition .screen-img,
+.phone-panel.no-transition .phone-dot-group,
+.phone-panel.no-transition .phone-leader-group,
+.phone-panel.no-transition .phone-callout-group,
+.phone-panel.no-transition .crossfade-item {
+  transition: none;
+}
+
+@media (min-width: 1024px) {
+  .phone-leaders,
+  .phone-callouts {
+    display: block;
+  }
+
+  .phone-mobile-lists {
+    display: none;
+  }
+}
+
+/* S1.5 方法（线稿小狗设计图） */
+.method-panel {
+  grid-template-columns: 5fr 7fr;
+}
+
+.method-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.method-stage {
+  border-left: 1px solid var(--line);
 }
 
 .blueprint {
@@ -272,7 +609,7 @@ h2 {
   height: auto;
 }
 
-.blueprint text {
+.blueprint .bp-label {
   font-family: var(--font-mono);
   font-size: 11px;
   fill: var(--text-3);
@@ -282,7 +619,34 @@ h2 {
   fill: var(--clay);
 }
 
-/* 蓝图入场动画 */
+.blueprint .bp-mobile-pins {
+  display: none;
+}
+
+.blueprint .bp-pin-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  fill: #FFFFFF;
+}
+
+.method-mobile-list {
+  display: none;
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* 蓝图入场动画（滚进视口触发） */
+.blueprint.bp-pending .bp-contour {
+  stroke-dasharray: var(--bp-len, 1);
+  stroke-dashoffset: var(--bp-len, 1);
+}
+
+.blueprint.bp-pending .bp-features,
+.blueprint.bp-pending .bp-annotations {
+  opacity: 0;
+}
+
 .blueprint.bp-animate .bp-contour {
   stroke-dasharray: var(--bp-len, 1);
   stroke-dashoffset: var(--bp-len, 1);
@@ -675,6 +1039,14 @@ h2 {
   gap: 16px;
 }
 
+.catalog-hint {
+  display: none;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
 .chapter-card {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -836,18 +1208,36 @@ h2 {
     gap: 36px;
   }
 
-  .hero-visual {
-    justify-content: center;
+  .phone-panel {
+    padding: 28px 0 20px;
   }
 
-  .blueprint text {
-    font-size: 17px;
+  .phone-frame {
+    width: 240px;
+    border-radius: 40px;
+  }
+
+  .phone-screen {
+    border-radius: 32px;
+  }
+
+  .blueprint .bp-label {
+    display: none;
+  }
+
+  .blueprint .bp-mobile-pins {
+    display: block;
+  }
+
+  .method-mobile-list {
+    display: flex;
   }
 
   .demo-section {
     padding: 56px 24px;
   }
 
+  .method-panel,
   .demo-panel-s2,
   .demo-panel-s3 {
     grid-template-columns: 1fr;
@@ -859,6 +1249,7 @@ h2 {
     grid-row: auto;
   }
 
+  .method-stage,
   .demo-panel-s2 .demo-stage,
   .demo-panel-s3 .demo-stage {
     border-left: 0;
@@ -883,8 +1274,33 @@ h2 {
   }
 
   .catalog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 160px;
     gap: 10px;
+    margin-left: -24px;
+    margin-right: -24px;
+    padding-left: 20px;
+    padding-right: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .catalog-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapter-card {
+    scroll-snap-align: start;
+  }
+
+  .catalog-hint {
+    display: block;
   }
 
   .chapter-head {
@@ -915,16 +1331,25 @@ h2 {
     scroll-behavior: auto;
   }
 
+  .blueprint.bp-pending .bp-contour,
+  .blueprint.bp-pending .bp-features,
+  .blueprint.bp-pending .bp-annotations,
   .blueprint.bp-animate .bp-contour,
   .blueprint.bp-animate .bp-features,
   .blueprint.bp-animate .bp-annotations,
-  .spot-callout {
+  .spot-callout,
+  .phone-mobile-list.is-entering {
     animation: none;
     opacity: 1;
     stroke-dashoffset: 0;
     transform: none;
   }
 
+  .screen-img,
+  .phone-dot-group,
+  .phone-leader-group,
+  .phone-callout-group,
+  .crossfade-item,
   .btn-clicker,
   .chapter-card,
   .chapter-preview img {
@@ -940,16 +1365,25 @@ html.motion-off {
   scroll-behavior: auto;
 }
 
+html.motion-off .blueprint.bp-pending .bp-contour,
+html.motion-off .blueprint.bp-pending .bp-features,
+html.motion-off .blueprint.bp-pending .bp-annotations,
 html.motion-off .blueprint.bp-animate .bp-contour,
 html.motion-off .blueprint.bp-animate .bp-features,
 html.motion-off .blueprint.bp-animate .bp-annotations,
-html.motion-off .spot-callout {
+html.motion-off .spot-callout,
+html.motion-off .phone-mobile-list.is-entering {
   animation: none;
   opacity: 1;
   stroke-dashoffset: 0;
   transform: none;
 }
 
+html.motion-off .screen-img,
+html.motion-off .phone-dot-group,
+html.motion-off .phone-leader-group,
+html.motion-off .phone-callout-group,
+html.motion-off .crossfade-item,
 html.motion-off .btn-clicker,
 html.motion-off .chapter-card,
 html.motion-off .chapter-preview img {

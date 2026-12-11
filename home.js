@@ -1,7 +1,38 @@
 (() => {
   'use strict';
 
-  // 内联数据（来自 /tmp/site-ref/kit/data/*.json）
+  // 内联数据（来自 /tmp/site-ref/kit/data/*.json 与融合规格）
+  const PHONE_TABS = [
+    {
+      points: [
+        { no: 1, x: 0.24, y: 0.43, side: 'L', text: '一课 · 3–5 分钟' },
+        { no: 2, x: 0.24, y: 0.525, side: 'R', text: '带狗实练 · 2 分钟' },
+        { no: 3, x: 0.24, y: 0.615, side: 'L', text: '快速复习 · 2 分钟' },
+        { no: 4, x: 0.75, y: 0.705, side: 'R', text: '连胜很宽松：做一样就算' }
+      ]
+    },
+    {
+      points: [
+        { no: 1, x: 0.42, y: 0.52, side: 'L', text: '看视频，点出每个信号' },
+        { no: 2, x: 0.5, y: 0.745, side: 'R', text: '看到一个就点一下' }
+      ]
+    },
+    {
+      points: [
+        { no: 1, x: 0.30, y: 0.26, side: 'R', text: '每个技能 4 级' },
+        { no: 2, x: 0.08, y: 0.31, side: 'L', text: '分步卡片，照着做' },
+        { no: 3, x: 0.5, y: 0.92, side: 'R', text: '内置响片：声音加震动' }
+      ]
+    },
+    {
+      points: [
+        { no: 1, x: 0.40, y: 0.38, side: 'R', text: '第 8 章 · 入门免费' },
+        { no: 2, x: 0.10, y: 0.56, side: 'L', text: '依据《动物防疫法》和各地养犬条例' },
+        { no: 3, x: 0.40, y: 0.66, side: 'R', text: '牵绳、被咬、出行、走失' }
+      ]
+    }
+  ];
+
   const SPOT_DATA = {
     image: 'body_whaleeye.webp',
     size: [1024, 1024],
@@ -67,6 +98,7 @@
     { no: 22, id: 'u20', title: '毕业考：好公民 10\u00a0项', subtitle: '参照 AKC 好公民测试的 10\u00a0项做模拟考', lessons: 4, questions: 42, free_all: false, cover: 'cover_u20.webp' }
   ];
 
+  const SVG_NS = 'http://www.w3.org/2000/svg';
   const params = new URLSearchParams(window.location.search);
   const isSolvedMode = params.get('state') === 'solved';
   const isMotionOff = params.get('motion') === 'off';
@@ -76,40 +108,346 @@
     document.documentElement.classList.add('motion-off');
   }
 
-  // 1. 蓝图入场动画
-  function initBlueprint() {
-    const svg = document.querySelector('.blueprint');
-    const contour = svg && svg.querySelector('.bp-contour');
-    if (!svg || !contour) return;
-    if (isMotionOff || prefersReduced) return;
-
-    // vector-effect="non-scaling-stroke" 下，需按实际屏幕变换后的路径长度设置 dasharray
-    let len = 0;
-    try {
-      const localLen = contour.getTotalLength();
-      const ctm = contour.getScreenCTM();
-      if (ctm) {
-        const scale = Math.hypot(ctm.a, ctm.b);
-        len = Math.ceil(localLen * scale);
-      } else {
-        len = Math.ceil(localLen * 0.04);
-      }
-    } catch (_) {
-      len = 1200;
+  // 1. S1 首屏：手机设计图（编号点、桌面标注与引线、标签切换、手机编号列表）
+  function initPhoneStage() {
+    const panelWrap = document.getElementById('phone-blueprint');
+    const stage = document.getElementById('phone-stage');
+    const phoneFrame = document.getElementById('phone-panel');
+    const phoneScreen = document.getElementById('phone-screen');
+    const leadersSvg = document.getElementById('phone-leaders');
+    const dotsRoot = document.getElementById('phone-dots');
+    const calloutsRoot = document.getElementById('phone-callouts');
+    const mobileListsRoot = document.getElementById('phone-mobile-lists');
+    const tablist = document.querySelector('.phone-tabs');
+    if (!panelWrap || !stage || !phoneFrame || !phoneScreen || !leadersSvg || !dotsRoot || !calloutsRoot || !mobileListsRoot || !tablist) {
+      return;
     }
-    if (!len || !Number.isFinite(len)) len = 1200;
 
-    contour.style.setProperty('--bp-len', String(len));
-    svg.classList.add('bp-animate');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const screens = Array.from(phoneScreen.querySelectorAll('[data-screen]'));
+    const captions = Array.from(document.querySelectorAll('#phone-caption [data-slide]'));
 
-    // 动画完成后清除 dasharray，避免窗口缩放导致描边被截断
-    contour.addEventListener('animationend', () => {
-      svg.classList.remove('bp-animate');
-      contour.style.removeProperty('--bp-len');
-    }, { once: true });
+    const dotGroups = [];
+    const leaderGroups = [];
+    const calloutGroups = [];
+    const mobileLists = [];
+
+    // 生成四个标签页对应的编号点、引线、桌面标注和手机编号列表
+    PHONE_TABS.forEach((tab, tabIdx) => {
+      const dotGroup = document.createElement('div');
+      dotGroup.className = 'phone-dot-group';
+      dotGroup.dataset.slide = String(tabIdx);
+
+      const leaderGroup = document.createElementNS(SVG_NS, 'g');
+      leaderGroup.setAttribute('class', 'phone-leader-group');
+      leaderGroup.dataset.slide = String(tabIdx);
+
+      const calloutGroup = document.createElement('div');
+      calloutGroup.className = 'phone-callout-group';
+      calloutGroup.dataset.slide = String(tabIdx);
+
+      const mobileList = document.createElement('ol');
+      mobileList.className = 'num-list phone-mobile-list';
+      mobileList.dataset.slide = String(tabIdx);
+
+      tab.points.forEach((pt, ptIdx) => {
+        // 屏幕编号点
+        const dot = document.createElement('span');
+        dot.className = 'num-dot phone-dot';
+        dot.dataset.ptIdx = String(ptIdx);
+        dot.textContent = String(pt.no);
+        dotGroup.appendChild(dot);
+
+        // SVG 引线
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('class', 'phone-leader-path');
+        path.dataset.ptIdx = String(ptIdx);
+        leaderGroup.appendChild(path);
+
+        // 桌面侧边标注
+        const callout = document.createElement('div');
+        callout.className = `phone-callout phone-callout--${pt.side}`;
+        callout.dataset.ptIdx = String(ptIdx);
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'phone-callout-num';
+        numSpan.textContent = String(pt.no);
+        callout.appendChild(numSpan);
+        callout.appendChild(document.createTextNode(` ${pt.text}`));
+        calloutGroup.appendChild(callout);
+
+        // 手机编号列表项
+        const li = document.createElement('li');
+        li.className = 'num-list-item';
+
+        const liDot = document.createElement('span');
+        liDot.className = 'num-dot';
+        liDot.setAttribute('aria-hidden', 'true');
+        liDot.textContent = String(pt.no);
+
+        const liText = document.createElement('span');
+        liText.className = 'num-list-text';
+        liText.textContent = pt.text;
+
+        li.appendChild(liDot);
+        li.appendChild(liText);
+        mobileList.appendChild(li);
+      });
+
+      dotsRoot.appendChild(dotGroup);
+      leadersSvg.appendChild(leaderGroup);
+      calloutsRoot.appendChild(calloutGroup);
+      mobileListsRoot.appendChild(mobileList);
+
+      dotGroups.push(dotGroup);
+      leaderGroups.push(leaderGroup);
+      calloutGroups.push(calloutGroup);
+      mobileLists.push(mobileList);
+    });
+
+    function layoutPhoneAnnotations() {
+      const stageRect = stage.getBoundingClientRect();
+      const frameRect = phoneFrame.getBoundingClientRect();
+      const screenRect = phoneScreen.getBoundingClientRect();
+      if (!stageRect.width || !stageRect.height || !screenRect.width || !screenRect.height) return;
+
+      const stageW = stageRect.width;
+      const stageH = stageRect.height;
+      const phoneLeft = frameRect.left - stageRect.left;
+      const phoneRight = frameRect.right - stageRect.left;
+      const screenLeft = screenRect.left - stageRect.left;
+      const screenTop = screenRect.top - stageRect.top;
+      const screenW = screenRect.width;
+      const screenH = screenRect.height;
+
+      leadersSvg.setAttribute('viewBox', `0 0 ${stageW} ${stageH}`);
+      leadersSvg.setAttribute('width', String(stageW));
+      leadersSvg.setAttribute('height', String(stageH));
+
+      const minVertGap = 44;
+      const labelEdgeGap = 16;
+      const leaderTextGap = 4;
+
+      PHONE_TABS.forEach((tab, tabIdx) => {
+        const dotEls = dotGroups[tabIdx].querySelectorAll('.phone-dot');
+        const pathEls = leaderGroups[tabIdx].querySelectorAll('.phone-leader-path');
+        const calloutEls = calloutGroups[tabIdx].querySelectorAll('.phone-callout');
+
+        const items = tab.points.map((pt, ptIdx) => ({
+          pt,
+          ptIdx,
+          dotX: screenLeft + pt.x * screenW,
+          dotY: screenTop + pt.y * screenH,
+          labelY: 0
+        }));
+
+        // 同一侧垂直中心相距不足 44px 时，后一条下移到相距 44px
+        ['L', 'R'].forEach((side) => {
+          const sideItems = items
+            .filter((it) => it.pt.side === side)
+            .sort((a, b) => a.dotY - b.dotY || a.ptIdx - b.ptIdx);
+
+          let prevY = -Infinity;
+          sideItems.forEach((it) => {
+            it.labelY = prevY === -Infinity ? it.dotY : Math.max(it.dotY, prevY + minVertGap);
+            prevY = it.labelY;
+          });
+        });
+
+        items.forEach((it) => {
+          const dot = dotEls[it.ptIdx];
+          const path = pathEls[it.ptIdx];
+          const callout = calloutEls[it.ptIdx];
+
+          dot.style.left = `${it.dotX}px`;
+          dot.style.top = `${it.dotY}px`;
+
+          callout.style.top = `${it.labelY}px`;
+          if (it.pt.side === 'L') {
+            callout.style.right = `${stageW - (phoneLeft - labelEdgeGap)}px`;
+            callout.style.left = '';
+          } else {
+            callout.style.left = `${phoneRight + labelEdgeGap}px`;
+            callout.style.right = '';
+          }
+
+          const startX = it.pt.side === 'L'
+            ? phoneLeft - labelEdgeGap + leaderTextGap
+            : phoneRight + labelEdgeGap - leaderTextGap;
+
+          let d = '';
+          if (Math.abs(it.labelY - it.dotY) < 0.5) {
+            const ySnap = Math.round(it.dotY) + 0.5;
+            d = `M ${startX.toFixed(1)} ${ySnap} H ${it.dotX.toFixed(1)}`;
+          } else {
+            const lySnap = Math.round(it.labelY) + 0.5;
+            const dxSnap = Math.round(it.dotX) + 0.5;
+            d = `M ${startX.toFixed(1)} ${lySnap} H ${dxSnap} V ${it.dotY.toFixed(1)}`;
+          }
+          path.setAttribute('d', d);
+        });
+      });
+    }
+
+    let activeIndex = 0;
+
+    function selectTab(index, moveFocus, instant) {
+      const next = ((index % tabs.length) + tabs.length) % tabs.length;
+      activeIndex = next;
+
+      if (instant) {
+        panelWrap.classList.add('no-transition');
+      }
+
+      tabs.forEach((btn, i) => {
+        const selected = i === next;
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        btn.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+
+      if (tabs[next]) {
+        phoneFrame.setAttribute('aria-labelledby', tabs[next].id);
+      }
+
+      screens.forEach((img, i) => {
+        img.classList.toggle('is-active', i === next);
+      });
+
+      [dotGroups, leaderGroups, calloutGroups, captions].forEach((group) => {
+        group.forEach((el, i) => {
+          const active = i === next;
+          el.classList.toggle('is-active', active);
+          if (group === calloutGroups || group === captions) {
+            if (active) {
+              el.removeAttribute('aria-hidden');
+            } else {
+              el.setAttribute('aria-hidden', 'true');
+            }
+          }
+        });
+      });
+
+      mobileLists.forEach((list, i) => {
+        const active = i === next;
+        list.hidden = !active;
+        list.classList.remove('is-entering');
+        if (active && !instant && !isMotionOff && !prefersReduced) {
+          void list.offsetWidth;
+          list.classList.add('is-entering');
+        }
+      });
+
+      if (instant) {
+        void panelWrap.offsetWidth;
+        panelWrap.classList.remove('no-transition');
+      }
+
+      if (moveFocus && tabs[next]) {
+        tabs[next].focus();
+      }
+    }
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        selectTab(idx, false, false);
+      });
+    });
+
+    tablist.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        selectTab(activeIndex + 1, true, false);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectTab(activeIndex - 1, true, false);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        selectTab(0, true, false);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        selectTab(tabs.length - 1, true, false);
+      }
+    });
+
+    const tabParam = params.get('tab');
+    const initialTab = tabParam !== null && /^[0-3]$/.test(tabParam) ? parseInt(tabParam, 10) : 0;
+    selectTab(initialTab, false, true);
+    layoutPhoneAnnotations();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => layoutPhoneAnnotations());
+      ro.observe(stage);
+      ro.observe(phoneFrame);
+    } else {
+      window.addEventListener('resize', layoutPhoneAnnotations);
+    }
   }
 
-  // 2. S2 找信号演示
+  // 2. S1.5 蓝图入场动画（滚进视口时触发，IntersectionObserver 阈值 0.3）
+  function initBlueprint() {
+    const section = document.getElementById('method');
+    const svg = section && section.querySelector('.blueprint');
+    const contour = svg && svg.querySelector('.bp-contour');
+    const annotations = svg && svg.querySelector('.bp-annotations');
+    if (!section || !svg || !contour) return;
+    if (isMotionOff || prefersReduced) return;
+
+    function computeStrokeLength() {
+      // vector-effect="non-scaling-stroke" 下，需按实际屏幕变换后的路径长度设置 dasharray
+      let len = 0;
+      try {
+        const localLen = contour.getTotalLength();
+        const ctm = contour.getScreenCTM();
+        if (ctm) {
+          const scale = Math.hypot(ctm.a, ctm.b);
+          len = Math.ceil(localLen * scale);
+        } else {
+          len = Math.ceil(localLen * 0.04);
+        }
+      } catch (_) {
+        len = 1200;
+      }
+      if (!len || !Number.isFinite(len)) len = 1200;
+      return len;
+    }
+
+    let played = false;
+    function playBlueprint() {
+      if (played) return;
+      played = true;
+
+      const len = computeStrokeLength();
+      contour.style.setProperty('--bp-len', String(len));
+      svg.classList.remove('bp-pending');
+      svg.classList.add('bp-animate');
+
+      const finishTarget = annotations || contour;
+      finishTarget.addEventListener('animationend', () => {
+        svg.classList.remove('bp-animate');
+        contour.style.removeProperty('--bp-len');
+      }, { once: true });
+    }
+
+    contour.style.setProperty('--bp-len', String(computeStrokeLength()));
+    svg.classList.add('bp-pending');
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            io.unobserve(section);
+            playBlueprint();
+            break;
+          }
+        }
+      }, { threshold: 0.3 });
+      io.observe(section);
+    } else {
+      playBlueprint();
+    }
+  }
+
+  // 3. S2 找信号演示
   function initSpotDemo() {
     const demoCol = document.getElementById('spot-demo-col');
     const stage = document.getElementById('spot-stage');
@@ -347,7 +685,7 @@
     }
   }
 
-  // 3. S3 响片时机演示
+  // 4. S3 响片时机演示
   function initMarkDemo() {
     const section = document.getElementById('mark-demo');
     const video = document.getElementById('mark-video');
@@ -555,7 +893,7 @@
     }
   }
 
-  // 4. S4 22 章目录渲染
+  // 5. S4 22 章目录渲染
   function initCatalog() {
     const grid = document.getElementById('catalog-grid');
     if (!grid) return;
@@ -619,6 +957,7 @@
     grid.appendChild(frag);
   }
 
+  initPhoneStage();
   initBlueprint();
   initSpotDemo();
   initMarkDemo();

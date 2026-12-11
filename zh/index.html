@@ -42,11 +42,11 @@
 </header>
 
 <main id="main">
-  <!-- S1 首屏 -->
+  <!-- S1 首屏（手机设计图） -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title"><span class="nw">把训狗，</span><span class="nw">拆成每次两分钟。</span></h1>
-      <p class="hero-sub">22 章、109 课、886 道题。每课先看后答，再用内置响片带狗练一两分钟。只用奖励法。</p>
+      <h1 id="hero-title"><span class="nw">学一课，</span><span class="nw">练两分钟<span class="hero-dot">。</span></span></h1>
+      <p class="hero-sub">Barko 教你读懂狗狗在说什么，再用奖励法带它真练。每天一小课，加一两分钟实练。</p>
       <div class="hero-actions">
         <a class="btn-primary" href="https://apps.apple.com/app/id6832411964">在 App Store 下载</a>
         <a class="btn-secondary" href="#catalog">看 22 章目录</a>
@@ -55,56 +55,122 @@
     </div>
 
     <div class="hero-visual">
-      <svg class="blueprint" viewBox="0 0 560 460" width="560" height="460" role="img" aria-label="线稿小狗蓝图，标注每次练 1–2 分钟、技能 4 级（1 学会、2 持久、3 距离、4 干扰）、奖励在 1–2 秒内送到">
-        <defs>
-          <clipPath id="bp-clip">
-            <rect x="0.5" y="0.5" width="559" height="459" rx="14" ry="14"/>
-          </clipPath>
-        </defs>
-        <rect x="0.5" y="0.5" width="559" height="459" rx="14" ry="14" fill="var(--panel)"/>
-        <g clip-path="url(#bp-clip)">
-          <path d="M20 0V460 M40 0V460 M60 0V460 M80 0V460 M100 0V460 M120 0V460 M140 0V460 M160 0V460 M180 0V460 M200 0V460 M220 0V460 M240 0V460 M260 0V460 M280 0V460 M300 0V460 M320 0V460 M340 0V460 M360 0V460 M380 0V460 M400 0V460 M420 0V460 M440 0V460 M460 0V460 M480 0V460 M500 0V460 M520 0V460 M540 0V460 M0 20H560 M0 40H560 M0 60H560 M0 80H560 M0 100H560 M0 120H560 M0 140H560 M0 160H560 M0 180H560 M0 200H560 M0 220H560 M0 240H560 M0 260H560 M0 280H560 M0 300H560 M0 320H560 M0 340H560 M0 360H560 M0 380H560 M0 400H560 M0 420H560 M0 440H560" fill="none" stroke="var(--grid)" stroke-width="1"/>
-        </g>
-        <rect x="0.5" y="0.5" width="559" height="459" rx="14" ry="14" fill="none" stroke="var(--line)" stroke-width="1"/>
+      <div class="phone-panel" id="phone-blueprint">
+        <div class="phone-stage" id="phone-stage">
+          <div class="phone-frame" role="tabpanel" id="phone-panel" aria-labelledby="phone-tab-0">
+            <div class="phone-screen" id="phone-screen">
+              <img class="screen-img is-active" data-screen="0" src="../assets/home/screens/today.webp" width="600" height="1304" alt="Barko 懂狗狗「今天」界面截图" fetchpriority="high">
+              <img class="screen-img" data-screen="1" src="../assets/home/screens/spot.webp" width="600" height="1304" alt="Barko 懂狗狗「找信号」界面截图">
+              <img class="screen-img" data-screen="2" src="../assets/home/screens/practice.webp" width="600" height="1304" alt="Barko 懂狗狗「响片」实练界面截图">
+              <img class="screen-img" data-screen="3" src="../assets/home/screens/china.webp" width="600" height="1304" alt="Barko 懂狗狗「在国内养狗」章节界面截图">
+            </div>
+          </div>
+          <svg class="phone-leaders" id="phone-leaders" aria-hidden="true"></svg>
+          <div class="phone-dots" id="phone-dots" aria-hidden="true"></div>
+          <div class="phone-callouts" id="phone-callouts"></div>
+        </div>
 
-        <g transform="translate(100,70) scale(0.4)">
-          <g transform="translate(0.000000,900.000000) scale(0.100000,-0.100000)">
-            <path class="bp-contour" d="M4775 7626 c-100 -28 -210 -110 -315 -236 -141 -166 -121 -154 -282 -161 -164 -6 -196 -16 -334 -110 -86 -58 -77 -56 -269 -50 -73 2 -115 -3 -221 -28 -111 -26 -152 -31 -258 -31 -148 0 -162 4 -279 88 -107 77 -173 107 -282 128 -129 24 -210 23 -262 -4 -144 -75 -261 -434 -232 -716 5 -56 12 -108 15 -117 3 -11 -18 -39 -61 -82 -67 -67 -135 -186 -135 -235 0 -14 -11 -33 -27 -45 -102 -79 -161 -163 -189 -271 -28 -104 -12 -181 47 -236 32 -29 32 -29 -19 -85 -115 -126 -158 -297 -105 -422 24 -58 91 -115 165 -142 24 -9 26 -12 17 -48 -14 -60 -10 -139 8 -185 46 -117 161 -212 274 -225 27 -3 49 -8 49 -10 0 -7 -32 -64 -46 -83 -32 -43 -74 -174 -85 -264 -20 -156 10 -251 107 -342 54 -51 54 -51 43 -120 -15 -83 -6 -151 24 -196 26 -37 80 -77 117 -84 25 -5 25 -5 25 -167 0 -185 16 -260 69 -331 30 -39 31 -46 34 -145 1 -57 7 -131 12 -165 6 -33 13 -155 17 -271 5 -178 2 -239 -16 -400 -13 -104 -24 -192 -26 -195 -2 -3 -8 -41 -14 -85 -11 -76 -22 -129 -58 -275 -23 -92 -26 -97 -101 -132 -86 -42 -193 -145 -227 -220 -82 -180 -29 -323 140 -377 85 -27 177 -36 360 -35 251 1 360 29 443 112 54 54 97 148 177 392 66 202 84 249 85 222 0 -17 48 -120 72 -154 19 -27 19 -27 -12 -69 -37 -52 -61 -130 -59 -195 0 -27 -4 -71 -9 -99 -28 -137 64 -235 239 -255 262 -30 640 -15 725 28 50 25 108 88 124 134 13 35 13 35 187 36 174 2 174 2 184 -26 31 -88 73 -132 148 -151 60 -16 255 -25 471 -23 214 3 328 13 395 36 22 8 92 17 155 20 93 5 211 18 360 40 8 2 44 6 80 10 179 21 301 78 380 181 23 30 46 55 50 55 18 0 124 106 159 159 88 131 141 319 141 493 -1 193 -55 439 -139 632 -20 46 -22 84 -4 73 14 -8 176 10 248 28 107 26 269 100 377 171 159 106 302 280 354 434 22 64 27 252 7 285 -10 17 -8 25 11 50 13 16 35 53 49 81 118 233 111 500 -17 694 -16 24 -27 64 -36 125 -28 198 -93 334 -229 481 -97 104 -190 164 -321 205 -55 18 -85 34 -117 65 -62 60 -124 99 -215 134 -248 94 -573 76 -826 -47 -256 -125 -446 -347 -528 -620 -22 -73 -27 -108 -28 -208 0 -66 5 -137 11 -157 6 -21 10 -38 7 -38 -5 0 -55 96 -77 150 -10 25 -28 90 -38 145 -11 55 -31 142 -45 194 -14 51 -24 94 -22 96 2 1 19 10 38 20 113 57 181 137 202 238 12 58 13 59 71 89 158 79 233 211 203 356 -12 61 -12 61 32 104 59 57 85 115 84 192 0 72 -21 137 -62 187 -26 33 -28 38 -14 57 49 71 60 199 24 295 -28 75 -95 164 -162 217 -55 42 -55 42 -47 89 9 54 -11 142 -46 209 -26 48 -95 119 -145 148 -16 10 -30 26 -30 34 0 75 -79 183 -164 225 -53 26 -53 26 -59 133 -6 125 -35 227 -104 370 -57 122 -125 193 -203 217 -78 23 -156 27 -215 11z" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-            <path class="bp-features" d="M4455 6263 c-87 -23 -149 -154 -111 -235 22 -46 60 -73 121 -86 104 -22 203 46 212 145 11 121 -98 207 -222 176z m103 -59 c45 -31 11 -103 -42 -90 -50 12 -58 78 -13 96 30 12 30 12 55 -6z M3139 6006 c-82 -29 -129 -89 -149 -189 -9 -46 0 -53 33 -27 14 11 27 20 29 20 3 0 13 -17 24 -39 39 -81 148 -115 231 -72 196 100 42 382 -168 307z m135 -62 c32 -32 8 -84 -39 -84 -27 0 -55 24 -55 47 0 44 63 69 94 37z M4569 5268 c-7 -12 -18 -29 -26 -36 -7 -8 -10 -18 -7 -24 4 -6 2 -8 -3 -5 -6 4 -21 -2 -34 -12 -83 -64 -245 -50 -348 30 -13 11 -28 19 -33 19 -12 0 -38 -62 -31 -75 4 -5 3 -7 -2 -3 -4 4 -28 -11 -54 -34 -25 -22 -71 -52 -101 -66 -95 -44 -223 -31 -287 30 -18 17 -26 19 -35 10 -28 -28 52 -107 132 -131 20 -6 58 -33 87 -63 28 -29 65 -61 82 -71 l30 -17 -20 67 c-26 93 -25 99 19 113 54 18 128 67 166 112 l34 39 48 -20 c27 -10 82 -24 123 -30 81 -13 89 -19 117 -91 l17 -45 29 60 c15 33 28 65 28 70 0 6 14 23 30 39 35 32 55 67 64 113 9 38 -8 52 -25 21z" fill="var(--text-2)" stroke="none"/>
+        <div class="phone-tabs-wrap">
+          <div class="phone-tabs" role="tablist" aria-label="App 界面切换">
+            <button class="phone-tab" type="button" role="tab" id="phone-tab-0" aria-controls="phone-panel" aria-selected="true" tabindex="0" data-tab="0">今天</button>
+            <button class="phone-tab" type="button" role="tab" id="phone-tab-1" aria-controls="phone-panel" aria-selected="false" tabindex="-1" data-tab="1">找信号</button>
+            <button class="phone-tab" type="button" role="tab" id="phone-tab-2" aria-controls="phone-panel" aria-selected="false" tabindex="-1" data-tab="2">响片</button>
+            <button class="phone-tab" type="button" role="tab" id="phone-tab-3" aria-controls="phone-panel" aria-selected="false" tabindex="-1" data-tab="3">在国内养狗</button>
+          </div>
+        </div>
+
+        <div class="phone-caption crossfade-stack" id="phone-caption" aria-live="polite">
+          <p class="crossfade-item is-active" data-slide="0">每天一份小计划：一课、一次实练、一次复习。</p>
+          <p class="crossfade-item" data-slide="1" aria-hidden="true">129 道短视频题，练的是眼力。</p>
+          <p class="crossfade-item" data-slide="2" aria-hidden="true">看完一课，带狗真练一两分钟。</p>
+          <p class="crossfade-item" data-slide="3" aria-hidden="true">国内养狗的规矩，单独一章，免费。</p>
+        </div>
+
+        <div class="phone-mobile-lists" id="phone-mobile-lists"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S1.5 方法（线稿小狗设计图） -->
+  <section class="demo-section method-section" id="method" aria-labelledby="method-title">
+    <div class="demo-panel method-panel">
+      <div class="demo-copy method-copy">
+        <h2 id="method-title"><span class="nw">训练，</span><span class="nw">按规格来。</span></h2>
+        <p class="body-text">每次带狗练 1–2 分钟；奖励在它做对后 1–2 秒内送到；每个技能分 4 级：学会、更持久、离远点、有干扰。</p>
+      </div>
+      <div class="demo-stage method-stage">
+        <svg class="blueprint" viewBox="0 0 560 460" width="560" height="460" role="img" aria-label="线稿小狗蓝图，标注每次练 1–2 分钟、技能 4 级（1 学会、2 持久、3 距离、4 干扰）、奖励在 1–2 秒内送到">
+          <defs>
+            <clipPath id="bp-clip">
+              <rect x="0.5" y="0.5" width="559" height="459" rx="14" ry="14"/>
+            </clipPath>
+          </defs>
+          <rect x="0.5" y="0.5" width="559" height="459" rx="14" ry="14" fill="var(--panel)"/>
+          <g clip-path="url(#bp-clip)">
+            <path d="M20 0V460 M40 0V460 M60 0V460 M80 0V460 M100 0V460 M120 0V460 M140 0V460 M160 0V460 M180 0V460 M200 0V460 M220 0V460 M240 0V460 M260 0V460 M280 0V460 M300 0V460 M320 0V460 M340 0V460 M360 0V460 M380 0V460 M400 0V460 M420 0V460 M440 0V460 M460 0V460 M480 0V460 M500 0V460 M520 0V460 M540 0V460 M0 20H560 M0 40H560 M0 60H560 M0 80H560 M0 100H560 M0 120H560 M0 140H560 M0 160H560 M0 180H560 M0 200H560 M0 220H560 M0 240H560 M0 260H560 M0 280H560 M0 300H560 M0 320H560 M0 340H560 M0 360H560 M0 380H560 M0 400H560 M0 420H560 M0 440H560" fill="none" stroke="var(--grid)" stroke-width="1"/>
           </g>
-        </g>
+          <rect x="0.5" y="0.5" width="559" height="459" rx="14" ry="14" fill="none" stroke="var(--line)" stroke-width="1"/>
 
-        <g class="bp-annotations">
-          <g stroke="var(--line-2)" stroke-width="1">
-            <path d="M20 24H28 M24 20V28 M532 24H540 M536 20V28 M532 436H540 M536 432V440"/>
+          <g transform="translate(100,70) scale(0.4)">
+            <g transform="translate(0.000000,900.000000) scale(0.100000,-0.100000)">
+              <path class="bp-contour" d="M4775 7626 c-100 -28 -210 -110 -315 -236 -141 -166 -121 -154 -282 -161 -164 -6 -196 -16 -334 -110 -86 -58 -77 -56 -269 -50 -73 2 -115 -3 -221 -28 -111 -26 -152 -31 -258 -31 -148 0 -162 4 -279 88 -107 77 -173 107 -282 128 -129 24 -210 23 -262 -4 -144 -75 -261 -434 -232 -716 5 -56 12 -108 15 -117 3 -11 -18 -39 -61 -82 -67 -67 -135 -186 -135 -235 0 -14 -11 -33 -27 -45 -102 -79 -161 -163 -189 -271 -28 -104 -12 -181 47 -236 32 -29 32 -29 -19 -85 -115 -126 -158 -297 -105 -422 24 -58 91 -115 165 -142 24 -9 26 -12 17 -48 -14 -60 -10 -139 8 -185 46 -117 161 -212 274 -225 27 -3 49 -8 49 -10 0 -7 -32 -64 -46 -83 -32 -43 -74 -174 -85 -264 -20 -156 10 -251 107 -342 54 -51 54 -51 43 -120 -15 -83 -6 -151 24 -196 26 -37 80 -77 117 -84 25 -5 25 -5 25 -167 0 -185 16 -260 69 -331 30 -39 31 -46 34 -145 1 -57 7 -131 12 -165 6 -33 13 -155 17 -271 5 -178 2 -239 -16 -400 -13 -104 -24 -192 -26 -195 -2 -3 -8 -41 -14 -85 -11 -76 -22 -129 -58 -275 -23 -92 -26 -97 -101 -132 -86 -42 -193 -145 -227 -220 -82 -180 -29 -323 140 -377 85 -27 177 -36 360 -35 251 1 360 29 443 112 54 54 97 148 177 392 66 202 84 249 85 222 0 -17 48 -120 72 -154 19 -27 19 -27 -12 -69 -37 -52 -61 -130 -59 -195 0 -27 -4 -71 -9 -99 -28 -137 64 -235 239 -255 262 -30 640 -15 725 28 50 25 108 88 124 134 13 35 13 35 187 36 174 2 174 2 184 -26 31 -88 73 -132 148 -151 60 -16 255 -25 471 -23 214 3 328 13 395 36 22 8 92 17 155 20 93 5 211 18 360 40 8 2 44 6 80 10 179 21 301 78 380 181 23 30 46 55 50 55 18 0 124 106 159 159 88 131 141 319 141 493 -1 193 -55 439 -139 632 -20 46 -22 84 -4 73 14 -8 176 10 248 28 107 26 269 100 377 171 159 106 302 280 354 434 22 64 27 252 7 285 -10 17 -8 25 11 50 13 16 35 53 49 81 118 233 111 500 -17 694 -16 24 -27 64 -36 125 -28 198 -93 334 -229 481 -97 104 -190 164 -321 205 -55 18 -85 34 -117 65 -62 60 -124 99 -215 134 -248 94 -573 76 -826 -47 -256 -125 -446 -347 -528 -620 -22 -73 -27 -108 -28 -208 0 -66 5 -137 11 -157 6 -21 10 -38 7 -38 -5 0 -55 96 -77 150 -10 25 -28 90 -38 145 -11 55 -31 142 -45 194 -14 51 -24 94 -22 96 2 1 19 10 38 20 113 57 181 137 202 238 12 58 13 59 71 89 158 79 233 211 203 356 -12 61 -12 61 32 104 59 57 85 115 84 192 0 72 -21 137 -62 187 -26 33 -28 38 -14 57 49 71 60 199 24 295 -28 75 -95 164 -162 217 -55 42 -55 42 -47 89 9 54 -11 142 -46 209 -26 48 -95 119 -145 148 -16 10 -30 26 -30 34 0 75 -79 183 -164 225 -53 26 -53 26 -59 133 -6 125 -35 227 -104 370 -57 122 -125 193 -203 217 -78 23 -156 27 -215 11z" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              <path class="bp-features" d="M4455 6263 c-87 -23 -149 -154 -111 -235 22 -46 60 -73 121 -86 104 -22 203 46 212 145 11 121 -98 207 -222 176z m103 -59 c45 -31 11 -103 -42 -90 -50 12 -58 78 -13 96 30 12 30 12 55 -6z M3139 6006 c-82 -29 -129 -89 -149 -189 -9 -46 0 -53 33 -27 14 11 27 20 29 20 3 0 13 -17 24 -39 39 -81 148 -115 231 -72 196 100 42 382 -168 307z m135 -62 c32 -32 8 -84 -39 -84 -27 0 -55 24 -55 47 0 44 63 69 94 37z M4569 5268 c-7 -12 -18 -29 -26 -36 -7 -8 -10 -18 -7 -24 4 -6 2 -8 -3 -5 -6 4 -21 -2 -34 -12 -83 -64 -245 -50 -348 30 -13 11 -28 19 -33 19 -12 0 -38 -62 -31 -75 4 -5 3 -7 -2 -3 -4 4 -28 -11 -54 -34 -25 -22 -71 -52 -101 -66 -95 -44 -223 -31 -287 30 -18 17 -26 19 -35 10 -28 -28 52 -107 132 -131 20 -6 58 -33 87 -63 28 -29 65 -61 82 -71 l30 -17 -20 67 c-26 93 -25 99 19 113 54 18 128 67 166 112 l34 39 48 -20 c27 -10 82 -24 123 -30 81 -13 89 -19 117 -91 l17 -45 29 60 c15 33 28 65 28 70 0 6 14 23 30 39 35 32 55 67 64 113 9 38 -8 52 -25 21z" fill="var(--text-2)" stroke="none"/>
+            </g>
           </g>
 
-          <g stroke="var(--line-2)" stroke-width="1">
-            <line x1="161.6" y1="100" x2="417.2" y2="100"/>
-            <line x1="161.6" y1="95" x2="161.6" y2="105"/>
-            <line x1="417.2" y1="95" x2="417.2" y2="105"/>
-          </g>
-          <text class="bp-label" x="289.4" y="88" text-anchor="middle">每次练 1–2 分钟</text>
+          <g class="bp-annotations">
+            <g stroke="var(--line-2)" stroke-width="1">
+              <path d="M20 24H28 M24 20V28 M532 24H540 M536 20V28 M532 436H540 M536 432V440"/>
+            </g>
 
-          <g stroke="var(--line-2)" stroke-width="1">
-            <line x1="445" y1="124.4" x2="445" y2="411.6"/>
-            <line x1="441" y1="124.4" x2="449" y2="124.4"/>
-            <line x1="441" y1="196.2" x2="449" y2="196.2"/>
-            <line x1="441" y1="268" x2="449" y2="268"/>
-            <line x1="441" y1="339.8" x2="449" y2="339.8"/>
-            <line x1="441" y1="411.6" x2="449" y2="411.6"/>
-          </g>
-          <text class="bp-label" x="445" y="112" text-anchor="middle">技能 4 级</text>
-          <text class="bp-label" x="457" y="168.3" text-anchor="start">1 学会</text>
-          <text class="bp-label" x="457" y="240.1" text-anchor="start">2 持久</text>
-          <text class="bp-label" x="457" y="311.9" text-anchor="start">3 距离</text>
-          <text class="bp-label" x="457" y="383.7" text-anchor="start">4 干扰</text>
+            <g stroke="var(--line-2)" stroke-width="1">
+              <line x1="161.6" y1="100" x2="417.2" y2="100"/>
+              <line x1="161.6" y1="95" x2="161.6" y2="105"/>
+              <line x1="417.2" y1="95" x2="417.2" y2="105"/>
+            </g>
+            <text class="bp-label" x="289.4" y="88" text-anchor="middle">每次练 1–2 分钟</text>
 
-          <circle cx="264" cy="226.8" r="16" fill="none" stroke="var(--clay)" stroke-width="1" stroke-dasharray="3 3"/>
-          <line x1="248" y1="226.8" x2="24" y2="226.8" stroke="var(--clay)" stroke-width="1"/>
-          <text class="bp-label bp-label-clay" x="24" y="216" text-anchor="start">奖励在 1–2 秒内送到</text>
-        </g>
-      </svg>
+            <g stroke="var(--line-2)" stroke-width="1">
+              <line x1="445" y1="124.4" x2="445" y2="411.6"/>
+              <line x1="441" y1="124.4" x2="449" y2="124.4"/>
+              <line x1="441" y1="196.2" x2="449" y2="196.2"/>
+              <line x1="441" y1="268" x2="449" y2="268"/>
+              <line x1="441" y1="339.8" x2="449" y2="339.8"/>
+              <line x1="441" y1="411.6" x2="449" y2="411.6"/>
+            </g>
+            <text class="bp-label" x="445" y="112" text-anchor="middle">技能 4 级</text>
+            <text class="bp-label" x="457" y="168.3" text-anchor="start">1 学会</text>
+            <text class="bp-label" x="457" y="240.1" text-anchor="start">2 持久</text>
+            <text class="bp-label" x="457" y="311.9" text-anchor="start">3 距离</text>
+            <text class="bp-label" x="457" y="383.7" text-anchor="start">4 干扰</text>
+
+            <circle cx="264" cy="226.8" r="16" fill="none" stroke="var(--clay)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="248" y1="226.8" x2="24" y2="226.8" stroke="var(--clay)" stroke-width="1"/>
+            <text class="bp-label bp-label-clay" x="24" y="216" text-anchor="start">奖励在 1–2 秒内送到</text>
+
+            <g class="bp-mobile-pins" aria-hidden="true">
+              <g transform="translate(289.4, 100)">
+                <circle r="11" fill="var(--clay)" stroke="#FFFFFF" stroke-width="2"/>
+                <text class="bp-pin-num" x="0" y="0" text-anchor="middle" dominant-baseline="central">1</text>
+              </g>
+              <g transform="translate(445, 268)">
+                <circle r="11" fill="var(--clay)" stroke="#FFFFFF" stroke-width="2"/>
+                <text class="bp-pin-num" x="0" y="0" text-anchor="middle" dominant-baseline="central">2</text>
+              </g>
+              <g transform="translate(264, 226.8)">
+                <circle r="11" fill="var(--clay)" stroke="#FFFFFF" stroke-width="2"/>
+                <text class="bp-pin-num" x="0" y="0" text-anchor="middle" dominant-baseline="central">3</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <ol class="num-list method-mobile-list" aria-label="训练规格要点">
+          <li class="num-list-item"><span class="num-dot" aria-hidden="true">1</span><span class="num-list-text">每次练 1–2 分钟</span></li>
+          <li class="num-list-item"><span class="num-dot" aria-hidden="true">2</span><span class="num-list-text">技能 4 级：学会 · 持久 · 距离 · 干扰</span></li>
+          <li class="num-list-item"><span class="num-dot" aria-hidden="true">3</span><span class="num-list-text">奖励在 1–2 秒内送到</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -177,6 +243,7 @@
       <p class="body-text">入门 8 章全部免费，其余每章第 1 课也免费。</p>
     </div>
     <div class="catalog-grid" id="catalog-grid"></div>
+    <p class="catalog-hint">左右滑动看全部 22 章</p>
   </section>
 </main>
 
