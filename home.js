@@ -5,30 +5,30 @@
   const PHONE_TABS = [
     {
       points: [
-        { no: 1, x: 0.24, y: 0.43, side: 'L', text: '一课 · 3–5 分钟' },
-        { no: 2, x: 0.24, y: 0.525, side: 'R', text: '带狗实练 · 2 分钟' },
-        { no: 3, x: 0.24, y: 0.615, side: 'L', text: '快速复习 · 2 分钟' },
-        { no: 4, x: 0.75, y: 0.705, side: 'R', text: '连胜很宽松：做一样就算' }
+        { no: 1, y: 0.43, side: 'L', text: '一课 · 3–5 分钟' },
+        { no: 2, y: 0.525, side: 'R', text: '带狗实练 · 2 分钟' },
+        { no: 3, y: 0.615, side: 'L', text: '快速复习 · 2 分钟' },
+        { no: 4, y: 0.705, side: 'R', text: '连胜很宽松：做一样就算' }
       ]
     },
     {
       points: [
-        { no: 1, x: 0.42, y: 0.52, side: 'L', text: '看视频，点出每个信号' },
-        { no: 2, x: 0.5, y: 0.745, side: 'R', text: '看到一个就点一下' }
+        { no: 1, y: 0.52, side: 'L', text: '看视频，点出每个信号' },
+        { no: 2, y: 0.745, side: 'R', text: '看到一个就点一下' }
       ]
     },
     {
       points: [
-        { no: 1, x: 0.30, y: 0.26, side: 'R', text: '每个技能 4 级' },
-        { no: 2, x: 0.08, y: 0.31, side: 'L', text: '分步卡片，照着做' },
-        { no: 3, x: 0.5, y: 0.92, side: 'R', text: '内置响片：声音加震动' }
+        { no: 1, y: 0.26, side: 'R', text: '每个技能 4 级' },
+        { no: 2, y: 0.31, side: 'L', text: '分步卡片，照着做' },
+        { no: 3, y: 0.92, side: 'R', text: '内置响片：声音加震动' }
       ]
     },
     {
       points: [
-        { no: 1, x: 0.40, y: 0.38, side: 'R', text: '第 8 章 · 入门免费' },
-        { no: 2, x: 0.10, y: 0.56, side: 'L', text: '依据《动物防疫法》和各地养犬条例' },
-        { no: 3, x: 0.40, y: 0.66, side: 'R', text: '牵绳、被咬、出行、走失' }
+        { no: 1, y: 0.38, side: 'R', text: '第 8 章 · 入门免费' },
+        { no: 2, y: 0.56, side: 'L', text: '依据《动物防疫法》和各地养犬条例' },
+        { no: 3, y: 0.66, side: 'R', text: '牵绳、被咬、出行、走失' }
       ]
     }
   ];
@@ -227,6 +227,8 @@
       const minVertGap = 44;
       const labelEdgeGap = 16;
       const leaderTextGap = 4;
+      // 编号点直径 18px + 2px 白环，外侧边缘距圆心 11px；引线接到外侧边缘（不进入屏幕）
+      const dotOuterRadius = 11;
 
       PHONE_TABS.forEach((tab, tabIdx) => {
         const dotEls = dotGroups[tabIdx].querySelectorAll('.phone-dot');
@@ -236,7 +238,7 @@
         const items = tab.points.map((pt, ptIdx) => ({
           pt,
           ptIdx,
-          dotX: screenLeft + pt.x * screenW,
+          dotX: pt.side === 'L' ? screenLeft : screenLeft + screenW,
           dotY: screenTop + pt.y * screenH,
           labelY: 0
         }));
@@ -271,18 +273,26 @@
             callout.style.right = '';
           }
 
-          const startX = it.pt.side === 'L'
+          const isLeft = it.pt.side === 'L';
+          const startX = isLeft
             ? phoneLeft - labelEdgeGap + leaderTextGap
             : phoneRight + labelEdgeGap - leaderTextGap;
+          const endX = isLeft
+            ? it.dotX - dotOuterRadius
+            : it.dotX + dotOuterRadius;
 
           let d = '';
           if (Math.abs(it.labelY - it.dotY) < 0.5) {
             const ySnap = Math.round(it.dotY) + 0.5;
-            d = `M ${startX.toFixed(1)} ${ySnap} H ${it.dotX.toFixed(1)}`;
+            d = `M ${startX.toFixed(1)} ${ySnap} H ${endX.toFixed(1)}`;
           } else {
+            // 避让下移时：先水平到标注与外框中点，再垂直折到编号点高度并连至编号点外侧边缘
+            const bendX = isLeft
+              ? Math.round(phoneLeft - labelEdgeGap / 2) + 0.5
+              : Math.round(phoneRight + labelEdgeGap / 2) + 0.5;
             const lySnap = Math.round(it.labelY) + 0.5;
-            const dxSnap = Math.round(it.dotX) + 0.5;
-            d = `M ${startX.toFixed(1)} ${lySnap} H ${dxSnap} V ${it.dotY.toFixed(1)}`;
+            const dySnap = Math.round(it.dotY) + 0.5;
+            d = `M ${startX.toFixed(1)} ${lySnap} H ${bendX} V ${dySnap} H ${endX.toFixed(1)}`;
           }
           path.setAttribute('d', d);
         });
