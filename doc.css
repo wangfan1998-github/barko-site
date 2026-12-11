@@ -227,3 +227,6 @@ main a.button:hover {
     padding: 20px;
   }
 }
+
+/* The current page in the header nav reads in ink. */
+.site-nav a[aria-current="page"] { color: var(--ink); }
