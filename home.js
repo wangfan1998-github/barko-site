@@ -112,9 +112,9 @@
       phoneTabs: [
         {
           points: [
-            { no: 1, y: 0.43, side: 'L', text: 'A lesson · 3–5 min' },
-            { no: 2, y: 0.525, side: 'R', text: 'Practice with your dog · 2 min' },
-            { no: 3, y: 0.615, side: 'L', text: 'Quick review · 2 min' },
+            { no: 1, y: 0.43, side: 'L', text: 'A lesson · 3–5 min', nowrap: ['3–5 min'] },
+            { no: 2, y: 0.525, side: 'R', text: 'Practice with your dog · 2 min', nowrap: ['2 min'] },
+            { no: 3, y: 0.615, side: 'L', text: 'Quick review · 2 min', nowrap: ['2 min'] },
             { no: 4, y: 0.705, side: 'R', text: 'Easy streaks: any one counts' }
           ]
         },
@@ -126,8 +126,8 @@
         },
         {
           points: [
-            { no: 1, y: 0.30, side: 'R', text: 'Every skill has 4 levels' },
-            { no: 2, y: 0.37, side: 'L', text: 'Step-by-step cards' },
+            { no: 1, y: 0.30, side: 'R', text: 'Every skill has 4 levels', nowrap: ['4 levels'] },
+            { no: 2, y: 0.37, side: 'L', text: 'Step\u2011by\u2011step cards' },
             { no: 3, y: 0.92, side: 'R', text: 'Built-in clicker: sound + haptics' }
           ]
         },
@@ -238,6 +238,37 @@
     const calloutGroups = [];
     const mobileLists = [];
 
+    function appendCalloutText(parent, text, nowrapPhrases) {
+      if (!nowrapPhrases || !nowrapPhrases.length) {
+        parent.appendChild(document.createTextNode(text));
+        return;
+      }
+      let cursor = 0;
+      while (cursor < text.length) {
+        let bestIdx = -1;
+        let bestPhrase = '';
+        for (const phrase of nowrapPhrases) {
+          const idx = text.indexOf(phrase, cursor);
+          if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) {
+            bestIdx = idx;
+            bestPhrase = phrase;
+          }
+        }
+        if (bestIdx === -1) {
+          parent.appendChild(document.createTextNode(text.slice(cursor)));
+          break;
+        }
+        if (bestIdx > cursor) {
+          parent.appendChild(document.createTextNode(text.slice(cursor, bestIdx)));
+        }
+        const nw = document.createElement('span');
+        nw.className = 'nw';
+        nw.textContent = bestPhrase;
+        parent.appendChild(nw);
+        cursor = bestIdx + bestPhrase.length;
+      }
+    }
+
     // 生成四个标签页对应的编号点、引线、桌面标注和手机编号列表
     phoneTabs.forEach((tab, tabIdx) => {
       const dotGroup = document.createElement('div');
@@ -279,7 +310,7 @@
         numSpan.className = 'phone-callout-num';
         numSpan.textContent = String(pt.no);
         callout.appendChild(numSpan);
-        callout.appendChild(document.createTextNode(` ${pt.text}`));
+        appendCalloutText(callout, ` ${pt.text}`, pt.nowrap);
         calloutGroup.appendChild(callout);
 
         // 手机编号列表项

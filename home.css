@@ -430,6 +430,10 @@ h2 {
   text-wrap: pretty;
 }
 
+html[lang="en"] .phone-callout {
+  text-wrap: balance;
+}
+
 .phone-callout--L {
   text-align: right;
 }
