@@ -1,102 +1,207 @@
 (() => {
   'use strict';
 
-  // 内联数据（来自 /tmp/site-ref/kit/data/*.json 与融合规格）
-  const PHONE_TABS = [
-    {
-      points: [
-        { no: 1, y: 0.43, side: 'L', text: '一课 · 3–5 分钟' },
-        { no: 2, y: 0.525, side: 'R', text: '带狗实练 · 2 分钟' },
-        { no: 3, y: 0.615, side: 'L', text: '快速复习 · 2 分钟' },
-        { no: 4, y: 0.705, side: 'R', text: '连胜很宽松：做一样就算' }
-      ]
-    },
-    {
-      points: [
-        { no: 1, y: 0.52, side: 'L', text: '看视频，点出每个信号' },
-        { no: 2, y: 0.745, side: 'R', text: '看到一个就点一下' }
-      ]
-    },
-    {
-      points: [
-        { no: 1, y: 0.26, side: 'R', text: '每个技能 4 级' },
-        { no: 2, y: 0.31, side: 'L', text: '分步卡片，照着做' },
-        { no: 3, y: 0.92, side: 'R', text: '内置响片：声音加震动' }
-      ]
-    },
-    {
-      points: [
-        { no: 1, y: 0.38, side: 'R', text: '第 8 章 · 入门免费' },
-        { no: 2, y: 0.56, side: 'L', text: '依据《动物防疫法》和各地养犬条例' },
-        { no: 3, y: 0.66, side: 'R', text: '牵绳、被咬、出行、走失' }
-      ]
-    }
+  // 共享几何与计时参数（中英文共用）
+  const SPOT_GEOMETRY = [
+    { id: 'whaleeye', x: 0.605, y: 0.184, r: 0.07 },
+    { id: 'earsback', x: 0.42, y: 0.18, r: 0.08 }
   ];
 
-  const SPOT_DATA = {
-    image: 'body_whaleeye.webp',
-    size: [1024, 1024],
-    hotspots: [
-      {
-        id: 'whaleeye',
-        x: 0.605,
-        y: 0.184,
-        r: 0.07,
-        ariaLabel: '露眼白',
-        name: '露眼白（鲸鱼眼）',
-        gist: '头不动、眼睛斜着看，露出一弯眼白：很不舒服，在防备。'
-      },
-      {
-        id: 'earsback',
-        x: 0.42,
-        y: 0.18,
-        r: 0.08,
-        ariaLabel: '耳朵往后贴',
-        name: '耳朵往后贴',
-        gist: '耳朵往后压平，常是害怕或紧张；要和身体其他地方一起看。'
-      }
-    ]
-  };
-
-  const MARK_DATA = {
-    video: 'l1_q12.mp4',
+  const MARK_CONFIG = {
     seconds: 5.04,
     cue: 3.583,
-    cue_label: '尿完站起来',
-    windows: { early_before: -0.12, on_until: 0.35, late_until: 0.8 },
-    feedback: {
-      early: '早了。它还在尿，先让它尿完。',
-      on_time: '正好！它刚尿完，还在原地。',
-      a_bit_late: '晚了一点。它已经站好、抬头看你了。',
-      too_late: '太晚了。它已经转身要走，奖励就落到了走开上。',
-      missed: '没按到。再来一次？'
+    windows: { early_before: -0.12, on_until: 0.35, late_until: 0.8 }
+  };
+
+  // 按语言分组的文案与数据（来自 /tmp/site-ref/kit/data/*.json 与正式版规格）
+  const LOCALES = {
+    'zh-Hans': {
+      assetBase: '../assets/home',
+      phoneTabs: [
+        {
+          points: [
+            { no: 1, y: 0.43, side: 'L', text: '一课 · 3–5 分钟' },
+            { no: 2, y: 0.525, side: 'R', text: '带狗实练 · 2 分钟' },
+            { no: 3, y: 0.615, side: 'L', text: '快速复习 · 2 分钟' },
+            { no: 4, y: 0.705, side: 'R', text: '连胜很宽松：做一样就算' }
+          ]
+        },
+        {
+          points: [
+            { no: 1, y: 0.52, side: 'L', text: '看视频，点出每个信号' },
+            { no: 2, y: 0.745, side: 'R', text: '看到一个就点一下' }
+          ]
+        },
+        {
+          points: [
+            { no: 1, y: 0.26, side: 'R', text: '每个技能 4 级' },
+            { no: 2, y: 0.31, side: 'L', text: '分步卡片，照着做' },
+            { no: 3, y: 0.92, side: 'R', text: '内置响片：声音加震动' }
+          ]
+        },
+        {
+          points: [
+            { no: 1, y: 0.38, side: 'R', text: '第 8 章 · 入门免费' },
+            { no: 2, y: 0.56, side: 'L', text: '依据《动物防疫法》和各地养犬条例' },
+            { no: 3, y: 0.66, side: 'R', text: '牵绳、被咬、出行、走失' }
+          ]
+        }
+      ],
+      spot: {
+        miss: '这里看起来还好，再找找。',
+        formatCounter: (found, total) => `找到 ${found} / ${total}`,
+        signals: {
+          whaleeye: {
+            ariaLabel: '露眼白',
+            name: '露眼白（鲸鱼眼）',
+            gist: '头不动、眼睛斜着看，露出一弯眼白：很不舒服，在防备。'
+          },
+          earsback: {
+            ariaLabel: '耳朵往后贴',
+            name: '耳朵往后贴',
+            gist: '耳朵往后压平，常是害怕或紧张；要和身体其他地方一起看。'
+          }
+        }
+      },
+      mark: {
+        feedback: {
+          early: '早了。它还在尿，先让它尿完。',
+          on_time: '正好！它刚尿完，还在原地。',
+          a_bit_late: '晚了一点。它已经站好、抬头看你了。',
+          too_late: '太晚了。它已经转身要走，奖励就落到了走开上。',
+          missed: '没按到。再来一次？'
+        },
+        detail: {
+          early: (x) => `早了 ${x} 秒`,
+          on_time: (x) => `正好 · 只差 ${x} 秒`,
+          a_bit_late: (x) => `晚了 ${x} 秒`,
+          too_late: (x) => `晚了 ${x} 秒`
+        }
+      },
+      catalog: {
+        freeLabel: '免费',
+        formatStats: (lessons, questions) => `${lessons} 课 · ${questions} 题`,
+        chapters: [
+          { no: 1, id: 'u1', title: '到家第一周', subtitle: '幼犬或领养犬：如厕、啃咬、平稳开局', lessons: 5, questions: 41, free_all: true, cover: 'cover_u1.webp' },
+          { no: 2, id: 'u2', title: '训练基础', subtitle: '标记、时机、奖励、从诱导到手势', lessons: 5, questions: 42, free_all: true, cover: 'cover_u2.webp' },
+          { no: 3, id: 'u21', title: '主人最常犯的错', subtitle: '口令、无意中的奖励、规矩不统一、误区', lessons: 5, questions: 33, free_all: true, cover: 'cover_u21.webp' },
+          { no: 4, id: 'u3', title: '读懂你的狗', subtitle: '身体语言、压力信号、征得同意', lessons: 5, questions: 40, free_all: true, cover: 'cover_u3.webp' },
+          { no: 5, id: 'u9', title: '社会化与成长', subtitle: '窗口期、安全见世面、狗狗玩耍、青春期', lessons: 5, questions: 42, free_all: true, cover: 'cover_u9.webp' },
+          { no: 6, id: 'u10', title: '合作式护理', subtitle: '开始按钮、梳毛、剪指甲、刷牙看耳朵、洗澡', lessons: 6, questions: 52, free_all: true, cover: 'cover_u10.webp' },
+          { no: 7, id: 'u8', title: '健康与安全', subtitle: '高温、中毒、疫苗、急救、日常检查', lessons: 9, questions: 68, free_all: true, cover: 'cover_u8.webp' },
+          { no: 8, id: 'u22', title: '在国内养狗：规矩与安全', subtitle: '犬证和狂犬疫苗、牵绳出门、被咬怎么办、能去哪儿', lessons: 5, questions: 38, free_all: true, cover: 'cover_u22.webp' },
+          { no: 9, id: 'u4', title: '日常礼仪', subtitle: '坐、趴、等着、别碰、松口、门口等', lessons: 4, questions: 31, free_all: false, cover: 'cover_u4.webp' },
+          { no: 10, id: 'u5', title: '问题行为', subtitle: '扑人、咬手、护食、乱叫', lessons: 5, questions: 43, free_all: false, cover: 'cover_u5.webp' },
+          { no: 11, id: 'u6', title: '出门在外', subtitle: '召回、牵绳不拽、遇狗、坐车、看兽医', lessons: 5, questions: 37, free_all: false, cover: 'cover_u6.webp' },
+          { no: 12, id: 'u7', title: '独处与安定', subtitle: '独处、笼子、休息、怕响声、丰容', lessons: 4, questions: 27, free_all: false, cover: 'cover_u7.webp' },
+          { no: 13, id: 'u11', title: '嗅闻与动脑', subtitle: '嗅闻散步、找一找、益智喂食、自制游戏', lessons: 4, questions: 30, free_all: false, cover: 'cover_u11.webp' },
+          { no: 14, id: 'u12', title: '技巧动作', subtitle: '塑形、握手、转圈、目标、连招', lessons: 5, questions: 39, free_all: false, cover: 'cover_u12.webp' },
+          { no: 15, id: 'u13', title: '城市生活礼仪', subtitle: '电梯、门口、快递外卖、街上', lessons: 3, questions: 23, free_all: false, cover: 'cover_u13.webp' },
+          { no: 16, id: 'u14', title: '家庭与多宠', subtitle: '孩子、新宝宝、猫、多犬、老人和访客', lessons: 5, questions: 43, free_all: false, cover: 'cover_u14.webp' },
+          { no: 17, id: 'u15', title: '反应过激：一见就炸', subtitle: '原因、安全距离、LAT 和掉头、装备、求助', lessons: 5, questions: 42, free_all: false, cover: 'cover_u15.webp' },
+          { no: 18, id: 'u16', title: '领养犬与胆小狗', subtitle: '适应新家、建立信任、胆小狗散步、进步慢时', lessons: 5, questions: 45, free_all: false, cover: 'cover_u16.webp' },
+          { no: 19, id: 'u17', title: '老年犬', subtitle: '变老还是生病、脑子、关节和家、学新东西、舒服', lessons: 5, questions: 42, free_all: false, cover: 'cover_u17.webp' },
+          { no: 20, id: 'u18', title: '季节与旅行', subtitle: '烟花雷雨、冬天、雨天、旅行、寄养', lessons: 5, questions: 45, free_all: false, cover: 'cover_u18.webp' },
+          { no: 21, id: 'u19', title: '犬种与体能', subtitle: '犬种群、短鼻犬、体况、运动量、零食', lessons: 5, questions: 41, free_all: false, cover: 'cover_u19.webp' },
+          { no: 22, id: 'u20', title: '毕业考：好公民 10\u00a0项', subtitle: '参照 AKC 好公民测试的 10\u00a0项做模拟考', lessons: 4, questions: 42, free_all: false, cover: 'cover_u20.webp' }
+        ]
+      }
+    },
+    en: {
+      assetBase: 'assets/home',
+      phoneTabs: [
+        {
+          points: [
+            { no: 1, y: 0.43, side: 'L', text: 'A lesson · 3–5 min' },
+            { no: 2, y: 0.525, side: 'R', text: 'Practice with your dog · 2 min' },
+            { no: 3, y: 0.615, side: 'L', text: 'Quick review · 2 min' },
+            { no: 4, y: 0.705, side: 'R', text: 'Easy streaks: any one counts' }
+          ]
+        },
+        {
+          points: [
+            { no: 1, y: 0.52, side: 'L', text: 'Watch, tap every signal' },
+            { no: 2, y: 0.76, side: 'R', text: 'Tap each time you see one' }
+          ]
+        },
+        {
+          points: [
+            { no: 1, y: 0.30, side: 'R', text: 'Every skill has 4 levels' },
+            { no: 2, y: 0.37, side: 'L', text: 'Step-by-step cards' },
+            { no: 3, y: 0.92, side: 'R', text: 'Built-in clicker: sound + haptics' }
+          ]
+        },
+        {
+          points: [
+            { no: 1, y: 0.205, side: 'R', text: 'The 7 basics units are free' },
+            { no: 2, y: 0.32, side: 'R', text: 'Picks up where you left off' },
+            { no: 3, y: 0.46, side: 'L', text: 'Lessons and questions per unit' }
+          ]
+        }
+      ],
+      spot: {
+        miss: 'That part looks fine. Keep looking.',
+        formatCounter: (found, total) => `Found ${found} / ${total}`,
+        signals: {
+          whaleeye: {
+            ariaLabel: 'Whale eye',
+            name: 'Whale eye',
+            gist: 'Head still, eyes turned so a crescent of white shows: very uncomfortable, on guard.'
+          },
+          earsback: {
+            ariaLabel: 'Ears pinned back',
+            name: 'Ears pinned back',
+            gist: 'Ears pressed back flat often mean fear or worry; read them with the rest of the body.'
+          }
+        }
+      },
+      mark: {
+        feedback: {
+          early: 'Early. It was still going. Let it finish first.',
+          on_time: 'Right on time! It had just finished, still on the spot.',
+          a_bit_late: 'A bit late. It was already standing, looking up at you.',
+          too_late: 'Too late. It was turning to walk off, so the treat would go to leaving.',
+          missed: 'Missed it. Try again?'
+        },
+        detail: {
+          early: (x) => `${x} s early`,
+          on_time: (x) => `On time · just ${x} s off`,
+          a_bit_late: (x) => `${x} s late`,
+          too_late: (x) => `${x} s late`
+        }
+      },
+      catalog: {
+        freeLabel: 'Free',
+        formatStats: (lessons, questions) => `${lessons} lessons · ${questions} questions`,
+        chapters: [
+          { no: 1, id: 'u1', title: 'First Week Home', subtitle: 'Puppy or rescue: potty, chewing, a calm start', lessons: 5, questions: 41, free_all: true, cover: 'cover_u1.webp' },
+          { no: 2, id: 'u2', title: 'Training 101', subtitle: 'Markers, timing, rewards, lures to signals', lessons: 5, questions: 42, free_all: true, cover: 'cover_u2.webp' },
+          { no: 3, id: 'u21', title: 'Common Owner Mistakes', subtitle: 'Cues, accidental rewards, mixed rules, myths', lessons: 5, questions: 33, free_all: true, cover: 'cover_u21.webp' },
+          { no: 4, id: 'u3', title: 'Read Your Dog', subtitle: 'Body language, stress signals, consent', lessons: 5, questions: 40, free_all: true, cover: 'cover_u3.webp' },
+          { no: 5, id: 'u9', title: 'Socialization & Growing Up', subtitle: 'The window, safe outings, dog play, the teen phase', lessons: 5, questions: 42, free_all: true, cover: 'cover_u9.webp' },
+          { no: 6, id: 'u10', title: 'Cooperative Care', subtitle: 'Start button, brushing, nails, teeth, ears, baths', lessons: 6, questions: 52, free_all: true, cover: 'cover_u10.webp' },
+          { no: 7, id: 'u8', title: 'Health & Safety', subtitle: 'Heat, poisons, vaccines, first aid, daily checks', lessons: 9, questions: 68, free_all: true, cover: 'cover_u8.webp' },
+          { no: 8, id: 'u4', title: 'Everyday Manners', subtitle: 'Sit, down, stay, leave it, drop it, wait', lessons: 4, questions: 31, free_all: false, cover: 'cover_u4.webp' },
+          { no: 9, id: 'u5', title: 'Problem Behaviors', subtitle: 'Jumping, mouthing, guarding, barking', lessons: 5, questions: 43, free_all: false, cover: 'cover_u5.webp' },
+          { no: 10, id: 'u6', title: 'Out & About', subtitle: 'Recall, loose leash, other dogs, car, vet', lessons: 5, questions: 37, free_all: false, cover: 'cover_u6.webp' },
+          { no: 11, id: 'u7', title: 'Alone & Calm', subtitle: 'Alone time, crate, rest, scary sounds, enrichment', lessons: 4, questions: 27, free_all: false, cover: 'cover_u7.webp' },
+          { no: 12, id: 'u11', title: 'Sniff & Think', subtitle: 'Sniff walks, find it, food puzzles, DIY games', lessons: 4, questions: 30, free_all: false, cover: 'cover_u11.webp' },
+          { no: 13, id: 'u12', title: 'Tricks', subtitle: 'Shaping, shake, spin, targets, chains', lessons: 5, questions: 39, free_all: false, cover: 'cover_u12.webp' },
+          { no: 14, id: 'u13', title: 'City Manners', subtitle: 'Elevators, the front door, transit, cafés, sidewalks', lessons: 5, questions: 41, free_all: false, cover: 'cover_u13.webp' },
+          { no: 15, id: 'u14', title: 'Family & Other Pets', subtitle: 'Kids, a new baby, cats, more dogs, older relatives', lessons: 5, questions: 43, free_all: false, cover: 'cover_u14.webp' },
+          { no: 16, id: 'u15', title: 'Reactive Dogs', subtitle: 'Why it happens, safe distance, LAT and U-turns, gear, getting help', lessons: 5, questions: 42, free_all: false, cover: 'cover_u15.webp' },
+          { no: 17, id: 'u16', title: 'Rescue & Shy Dogs', subtitle: 'Settling in, trust, shy walks, slow progress', lessons: 5, questions: 45, free_all: false, cover: 'cover_u16.webp' },
+          { no: 18, id: 'u17', title: 'Senior Dogs', subtitle: 'Aging or illness, the brain, joints and home, learning, comfort', lessons: 5, questions: 42, free_all: false, cover: 'cover_u17.webp' },
+          { no: 19, id: 'u18', title: 'Seasons & Travel', subtitle: 'Fireworks, winter, rainy days, trips, boarding', lessons: 5, questions: 45, free_all: false, cover: 'cover_u18.webp' },
+          { no: 20, id: 'u19', title: 'Breeds & Fitness', subtitle: 'Breed groups, flat faces, body condition, exercise, treats', lessons: 5, questions: 41, free_all: false, cover: 'cover_u19.webp' },
+          { no: 21, id: 'u20', title: 'Graduation: Good Citizen', subtitle: 'A practice run at the AKC Good Citizen skills', lessons: 4, questions: 42, free_all: false, cover: 'cover_u20.webp' }
+        ]
+      }
     }
   };
 
-  const CHAPTERS = [
-    { no: 1, id: 'u1', title: '到家第一周', subtitle: '幼犬或领养犬：如厕、啃咬、平稳开局', lessons: 5, questions: 41, free_all: true, cover: 'cover_u1.webp' },
-    { no: 2, id: 'u2', title: '训练基础', subtitle: '标记、时机、奖励、从诱导到手势', lessons: 5, questions: 42, free_all: true, cover: 'cover_u2.webp' },
-    { no: 3, id: 'u21', title: '主人最常犯的错', subtitle: '口令、无意中的奖励、规矩不统一、误区', lessons: 5, questions: 33, free_all: true, cover: 'cover_u21.webp' },
-    { no: 4, id: 'u3', title: '读懂你的狗', subtitle: '身体语言、压力信号、征得同意', lessons: 5, questions: 40, free_all: true, cover: 'cover_u3.webp' },
-    { no: 5, id: 'u9', title: '社会化与成长', subtitle: '窗口期、安全见世面、狗狗玩耍、青春期', lessons: 5, questions: 42, free_all: true, cover: 'cover_u9.webp' },
-    { no: 6, id: 'u10', title: '合作式护理', subtitle: '开始按钮、梳毛、剪指甲、刷牙看耳朵、洗澡', lessons: 6, questions: 52, free_all: true, cover: 'cover_u10.webp' },
-    { no: 7, id: 'u8', title: '健康与安全', subtitle: '高温、中毒、疫苗、急救、日常检查', lessons: 9, questions: 68, free_all: true, cover: 'cover_u8.webp' },
-    { no: 8, id: 'u22', title: '在国内养狗：规矩与安全', subtitle: '犬证和狂犬疫苗、牵绳出门、被咬怎么办、能去哪儿', lessons: 5, questions: 38, free_all: true, cover: 'cover_u22.webp' },
-    { no: 9, id: 'u4', title: '日常礼仪', subtitle: '坐、趴、等着、别碰、松口、门口等', lessons: 4, questions: 31, free_all: false, cover: 'cover_u4.webp' },
-    { no: 10, id: 'u5', title: '问题行为', subtitle: '扑人、咬手、护食、乱叫', lessons: 5, questions: 43, free_all: false, cover: 'cover_u5.webp' },
-    { no: 11, id: 'u6', title: '出门在外', subtitle: '召回、牵绳不拽、遇狗、坐车、看兽医', lessons: 5, questions: 37, free_all: false, cover: 'cover_u6.webp' },
-    { no: 12, id: 'u7', title: '独处与安定', subtitle: '独处、笼子、休息、怕响声、丰容', lessons: 4, questions: 27, free_all: false, cover: 'cover_u7.webp' },
-    { no: 13, id: 'u11', title: '嗅闻与动脑', subtitle: '嗅闻散步、找一找、益智喂食、自制游戏', lessons: 4, questions: 30, free_all: false, cover: 'cover_u11.webp' },
-    { no: 14, id: 'u12', title: '技巧动作', subtitle: '塑形、握手、转圈、目标、连招', lessons: 5, questions: 39, free_all: false, cover: 'cover_u12.webp' },
-    { no: 15, id: 'u13', title: '城市生活礼仪', subtitle: '电梯、门口、快递外卖、街上', lessons: 3, questions: 23, free_all: false, cover: 'cover_u13.webp' },
-    { no: 16, id: 'u14', title: '家庭与多宠', subtitle: '孩子、新宝宝、猫、多犬、老人和访客', lessons: 5, questions: 43, free_all: false, cover: 'cover_u14.webp' },
-    { no: 17, id: 'u15', title: '反应过激：一见就炸', subtitle: '原因、安全距离、LAT 和掉头、装备、求助', lessons: 5, questions: 42, free_all: false, cover: 'cover_u15.webp' },
-    { no: 18, id: 'u16', title: '领养犬与胆小狗', subtitle: '适应新家、建立信任、胆小狗散步、进步慢时', lessons: 5, questions: 45, free_all: false, cover: 'cover_u16.webp' },
-    { no: 19, id: 'u17', title: '老年犬', subtitle: '变老还是生病、脑子、关节和家、学新东西、舒服', lessons: 5, questions: 42, free_all: false, cover: 'cover_u17.webp' },
-    { no: 20, id: 'u18', title: '季节与旅行', subtitle: '烟花雷雨、冬天、雨天、旅行、寄养', lessons: 5, questions: 45, free_all: false, cover: 'cover_u18.webp' },
-    { no: 21, id: 'u19', title: '犬种与体能', subtitle: '犬种群、短鼻犬、体况、运动量、零食', lessons: 5, questions: 41, free_all: false, cover: 'cover_u19.webp' },
-    { no: 22, id: 'u20', title: '毕业考：好公民 10\u00a0项', subtitle: '参照 AKC 好公民测试的 10\u00a0项做模拟考', lessons: 4, questions: 42, free_all: false, cover: 'cover_u20.webp' }
-  ];
+  const docLang = (document.documentElement.lang || '').toLowerCase();
+  const locale = LOCALES[docLang.startsWith('zh') ? 'zh-Hans' : 'en'];
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const params = new URLSearchParams(window.location.search);
@@ -123,6 +228,7 @@
       return;
     }
 
+    const phoneTabs = locale.phoneTabs;
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
     const screens = Array.from(phoneScreen.querySelectorAll('[data-screen]'));
     const captions = Array.from(document.querySelectorAll('#phone-caption [data-slide]'));
@@ -133,7 +239,7 @@
     const mobileLists = [];
 
     // 生成四个标签页对应的编号点、引线、桌面标注和手机编号列表
-    PHONE_TABS.forEach((tab, tabIdx) => {
+    phoneTabs.forEach((tab, tabIdx) => {
       const dotGroup = document.createElement('div');
       dotGroup.className = 'phone-dot-group';
       dotGroup.dataset.slide = String(tabIdx);
@@ -230,7 +336,7 @@
       // 编号点直径 18px + 2px 白环，外侧边缘距圆心 11px；引线接到外侧边缘（不进入屏幕）
       const dotOuterRadius = 11;
 
-      PHONE_TABS.forEach((tab, tabIdx) => {
+      phoneTabs.forEach((tab, tabIdx) => {
         const dotEls = dotGroups[tabIdx].querySelectorAll('.phone-dot');
         const pathEls = leaderGroups[tabIdx].querySelectorAll('.phone-leader-path');
         const calloutEls = calloutGroups[tabIdx].querySelectorAll('.phone-callout');
@@ -299,6 +405,19 @@
       });
     }
 
+    function ensureTabVisible(tabBtn) {
+      if (!tabBtn || tablist.scrollWidth <= tablist.clientWidth) return;
+      const listLeft = tablist.scrollLeft;
+      const listRight = listLeft + tablist.clientWidth;
+      const btnLeft = tabBtn.offsetLeft;
+      const btnRight = btnLeft + tabBtn.offsetWidth;
+      if (btnLeft < listLeft + 3) {
+        tablist.scrollLeft = Math.max(0, btnLeft - 3);
+      } else if (btnRight > listRight - 3) {
+        tablist.scrollLeft = btnRight - tablist.clientWidth + 3;
+      }
+    }
+
     let activeIndex = 0;
 
     function selectTab(index, moveFocus, instant) {
@@ -317,6 +436,7 @@
 
       if (tabs[next]) {
         phoneFrame.setAttribute('aria-labelledby', tabs[next].id);
+        ensureTabVisible(tabs[next]);
       }
 
       screens.forEach((img, i) => {
@@ -469,11 +589,17 @@
     const resetBtn = document.getElementById('spot-reset');
     if (!stage || !hotspotsEl || !calloutsEl) return;
 
+    const spotLocale = locale.spot;
+    const hotspots = SPOT_GEOMETRY.map((geo) => ({
+      ...geo,
+      ...spotLocale.signals[geo.id]
+    }));
+
     const foundIds = new Set();
     let missTimer = null;
 
     // 渲染热区透明按钮
-    SPOT_DATA.hotspots.forEach((hs) => {
+    hotspots.forEach((hs) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'spot-hotspot';
@@ -500,9 +626,9 @@
     }
 
     function showMiss() {
-      if (foundIds.size >= SPOT_DATA.hotspots.length) return;
+      if (foundIds.size >= hotspots.length) return;
       clearMiss();
-      missEl.textContent = '这里看起来还好，再找找。';
+      missEl.textContent = spotLocale.miss;
       missEl.hidden = false;
       missTimer = setTimeout(() => {
         missEl.hidden = true;
@@ -512,7 +638,7 @@
     }
 
     function updateCounter() {
-      counterEl.textContent = `找到 ${foundIds.size} / ${SPOT_DATA.hotspots.length}`;
+      counterEl.textContent = spotLocale.formatCounter(foundIds.size, hotspots.length);
     }
 
     function createCalloutElement(hs) {
@@ -563,7 +689,7 @@
       const maxX = colRect.right - stageRect.left - edgePad;
 
       const items = callouts.map((el) => {
-        const hs = SPOT_DATA.hotspots.find((h) => h.id === el.dataset.id);
+        const hs = hotspots.find((h) => h.id === el.dataset.id);
         const box = el.querySelector('.spot-box');
         const boxW = box.offsetWidth || (window.innerWidth <= 640 ? 160 : 200);
         const cx = hs.x * stageRect.width;
@@ -653,7 +779,7 @@
 
     function markFound(id) {
       if (foundIds.has(id)) return;
-      const hs = SPOT_DATA.hotspots.find((h) => h.id === id);
+      const hs = hotspots.find((h) => h.id === id);
       if (!hs) return;
 
       clearMiss();
@@ -662,7 +788,7 @@
       updateCounter();
       layoutCallouts();
 
-      if (foundIds.size >= SPOT_DATA.hotspots.length) {
+      if (foundIds.size >= hotspots.length) {
         solvedEl.hidden = false;
       }
     }
@@ -691,7 +817,7 @@
     }
 
     if (isSolvedMode) {
-      SPOT_DATA.hotspots.forEach((hs) => markFound(hs.id));
+      hotspots.forEach((hs) => markFound(hs.id));
     }
   }
 
@@ -710,8 +836,9 @@
     const retryBtn = document.getElementById('mark-retry');
     if (!section || !video || !startBtn || !clickBtn) return;
 
-    const totalSec = MARK_DATA.seconds;
-    const cueSec = MARK_DATA.cue;
+    const markLocale = locale.mark;
+    const totalSec = MARK_CONFIG.seconds;
+    const cueSec = MARK_CONFIG.cue;
     cueEl.style.left = `${(cueSec / totalSec) * 100}%`;
 
     let state = 'idle'; // idle | playing | done
@@ -781,18 +908,19 @@
 
     function evaluateDiff(d) {
       const x = Math.abs(d).toFixed(2);
-      const w = MARK_DATA.windows;
-      const fb = MARK_DATA.feedback;
+      const w = MARK_CONFIG.windows;
+      const fb = markLocale.feedback;
+      const dt = markLocale.detail;
       if (d < w.early_before) {
-        return { msg: fb.early, detail: `早了 ${x} 秒` };
+        return { msg: fb.early, detail: dt.early(x) };
       }
       if (d <= w.on_until) {
-        return { msg: fb.on_time, detail: `正好 · 只差 ${x} 秒` };
+        return { msg: fb.on_time, detail: dt.on_time(x) };
       }
       if (d <= w.late_until) {
-        return { msg: fb.a_bit_late, detail: `晚了 ${x} 秒` };
+        return { msg: fb.a_bit_late, detail: dt.a_bit_late(x) };
       }
-      return { msg: fb.too_late, detail: `晚了 ${x} 秒` };
+      return { msg: fb.too_late, detail: dt.too_late(x) };
     }
 
     function showResult(msg, detail) {
@@ -859,7 +987,7 @@
       stopRaf();
       setProgress(totalSec);
       clickBtn.disabled = true;
-      showResult(MARK_DATA.feedback.missed, '');
+      showResult(markLocale.feedback.missed, '');
     });
 
     startBtn.addEventListener('click', startRound);
@@ -874,7 +1002,7 @@
       }
     });
 
-    // ?state=solved 截图钩子：停在 3.79 秒帧，显示「正好 · 只差 0.21 秒」
+    // ?state=solved 截图钩子：停在 3.79 秒帧，显示「正好」结果（d = +0.21）
     if (isSolvedMode) {
       state = 'done';
       const solvedTime = 3.79;
@@ -903,13 +1031,14 @@
     }
   }
 
-  // 5. S4 22 章目录渲染
+  // 5. S4 课程目录渲染
   function initCatalog() {
     const grid = document.getElementById('catalog-grid');
     if (!grid) return;
 
+    const { freeLabel, formatStats, chapters } = locale.catalog;
     const frag = document.createDocumentFragment();
-    CHAPTERS.forEach((ch) => {
+    chapters.forEach((ch) => {
       const card = document.createElement('article');
       card.className = 'chapter-card';
 
@@ -927,7 +1056,7 @@
       if (ch.free_all) {
         const free = document.createElement('span');
         free.className = 'chapter-free';
-        free.textContent = '免费';
+        free.textContent = freeLabel;
         top.appendChild(free);
       }
 
@@ -941,7 +1070,7 @@
 
       const stats = document.createElement('p');
       stats.className = 'chapter-stats';
-      stats.textContent = `${ch.lessons} 课 · ${ch.questions} 题`;
+      stats.textContent = formatStats(ch.lessons, ch.questions);
 
       head.appendChild(top);
       head.appendChild(title);
@@ -952,7 +1081,7 @@
       preview.className = 'chapter-preview';
 
       const img = document.createElement('img');
-      img.src = `../assets/home/art/${ch.cover}`;
+      img.src = `${locale.assetBase}/art/${ch.cover}`;
       img.width = 400;
       img.height = 400;
       img.loading = 'lazy';

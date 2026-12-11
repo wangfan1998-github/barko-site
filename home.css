@@ -1142,6 +1142,110 @@ h2 {
   transform: translateY(-2px);
 }
 
+/* S5 原则 */
+.principles-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 24px;
+}
+
+.principles-section h2 {
+  text-align: left;
+}
+
+.principles-grid {
+  margin-top: 32px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.principle-item {
+  background: var(--panel);
+  padding: 24px;
+}
+
+.principle-no {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--text-3);
+}
+
+.principle-title {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.principle-body {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.inline-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.inline-link:hover {
+  opacity: 0.75;
+}
+
+/* S6 收尾 */
+.closing-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 112px;
+}
+
+.closing-panel {
+  background-color: var(--panel);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -1px -1px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 72px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.closing-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+}
+
+.closing-panel h2 {
+  margin-top: 20px;
+}
+
+.closing-panel .btn-primary {
+  margin-top: 24px;
+}
+
+.closing-note {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
 /* 页脚 */
 .site-footer {
   width: 100%;
@@ -1174,6 +1278,10 @@ h2 {
 @media (max-width: 1023px) and (min-width: 641px) {
   .catalog-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1322,6 +1430,26 @@ h2 {
   .chapter-preview img {
     width: 96px;
     height: 96px;
+  }
+
+  .principles-section {
+    padding: 56px 20px;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .principle-item {
+    padding: 20px;
+  }
+
+  .closing-section {
+    padding: 0 20px 72px;
+  }
+
+  .closing-panel {
+    padding: 48px 20px;
   }
 }
 
